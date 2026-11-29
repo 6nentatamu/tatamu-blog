@@ -16,9 +16,9 @@ const parts = CATEGORIES.filter((c) => c.id !== 'monthly');
 
 // 最初の画面に出す実数（サイト内記事の数字）
 const facts = [
-	{ value: '最長1年6か月', label: '傷病手当金が出る期間', href: '/posts/prequel-1-kyushoku/' },
-	{ value: '年約14.4万円', label: 'FIREより法人が得だった差', href: '/posts/prequel-5-hojin/' },
-	{ value: '68,590円', label: '設立費用の実額', href: '/posts/monthly-y1-01/' },
+	{ value: '年約14.4万円', label: '暮らすための法人：FIREより安くなった差', href: '/posts/prequel-5-hojin/' },
+	{ value: '最長1年6か月', label: '辞めるところから：傷病手当金が出る期間', href: '/posts/prequel-1-kyushoku/' },
+	{ value: '68,590円', label: 'たたむまで実数で：設立費用の実額', href: '/posts/monthly-y1-01/' },
 ];
 
 const entries = [
@@ -58,13 +58,13 @@ const entries = [
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<section class="in hero">
 		<div class="page">
-			<p class="eyebrow">ギリギリFIREの国保と税を、マイクロ法人で乗り切る記録</p>
+			<p class="eyebrow">働かずに資産で暮らすための、6年だけのマイクロ法人</p>
 			<h1>解散日まで決めて、<br />マイクロ法人を作りました。</h1>
 			<p class="lead">
-				適応障害で会社員を辞めたあと、株を少しずつ売って暮らすことにしました。個人のままだと、売った利益に応じて国保が上がります。一人で法人を作って自分に役員報酬を払えば、社会保険料は報酬で決まり、いくら売っても上がりません。私の場合は年約14.4万円安くなるので、法人を作りました。設立費用・役員報酬・社会保険・解散の税務を、実際の数字で書いています。
+				会社を辞めて、働かずに資産で暮らす。国保と税を抑えるために、6年でたたむマイクロ法人を作りました。休職・退職から解散まで、実数で書いています。
 			</p>
 			<table class="ledger">
-				<caption>集計（記事の実数）</caption>
+				<caption>このサイトの3つの特色（記事の実数）</caption>
 				<tbody>
 					{
 						facts.map((f) => (
