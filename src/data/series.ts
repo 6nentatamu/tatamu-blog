@@ -9,7 +9,7 @@ export const SERIES: Partial<Record<CategoryId, PlannedPost[]>> = {
 	// 前日譚は全5本公開済み（2026-10）
 	concept: [
 		{ title: 'なぜ法人を考えたか（国保・年金の負担）' },
-		{ title: '個人・法人・その他の3パターン比較' },
+		{ title: '週20時間のパートとマイクロ法人の比較', slug: 'concept-3-part' },
 	],
 	design: [
 		{ title: 'いくら得か：投資利益別の感度分析' },
@@ -19,6 +19,7 @@ export const SERIES: Partial<Record<CategoryId, PlannedPost[]>> = {
 		{ title: '終わり方から逆算する：解散の税務と健康保険' },
 		{ title: '役員報酬の支給日と社会保険料の当月控除', slug: 'design-8-shikyubi' },
 		{ title: '小規模企業共済に入らずiDeCoにした理由', slug: 'design-9-kyosai' },
+		{ title: '生活費の決め方と家計管理', slug: 'design-10-kakei' },
 		{ title: '却下した案の記録' },
 		{ title: 'いつ設立するか（創業支援を受けなかった理由）' },
 	],
@@ -37,6 +38,7 @@ export const SERIES: Partial<Record<CategoryId, PlannedPost[]>> = {
 		{ title: '旅費規程と車両借上規程', slug: 'operation-1-ryohi' },
 		{ title: '役員の業務記録を作らない理由', slug: 'operation-2-jittai' },
 		{ title: '書類の保存と電子帳簿保存法', slug: 'operation-3-hozon' },
+		{ title: '役員1人の年末調整', slug: 'operation-4-nencho' },
 		{ title: '毎月の経理ルーチン' },
 		{ title: 'まとめ：マイクロ法人は得だったか' },
 	],
