@@ -1,6 +1,7 @@
 ---
-import PostList from '../../components/PostList.astro';
+import PostCard from '../../components/PostCard.astro';
 import { CATEGORIES, type CategoryId } from '../../data/categories';
+import { CATEGORY_INTROS, POST_POINTS } from '../../data/categoryGuides';
 import Base from '../../layouts/Base.astro';
 import { getPosts, seriesOrder } from '../../lib/posts';
 
@@ -21,12 +22,39 @@ const list =
 	<main class="container prose">
 		<h1>{cat.name}</h1>
 		<p class="lead">{cat.lead}</p>
-		<PostList posts={list} />
+		{CATEGORY_INTROS[cat.id].map((t) => <p>{t}</p>)}
+		<div class="list">
+			{
+				list.map((p) => (
+					<div class="item">
+						<PostCard post={p} />
+						<p>{POST_POINTS[p.id] ?? p.data.description}</p>
+					</div>
+				))
+			}
+		</div>
 	</main>
 </Base>
 
 <style>
 	.lead {
 		color: var(--muted);
+	}
+	.list {
+		margin-top: 2rem;
+		border-top: 1px solid var(--line);
+	}
+	/* 区切り線は、要点の下に引く */
+	.item {
+		border-bottom: 1px solid var(--line);
+	}
+	.item :global(.card) {
+		border-bottom: 0;
+	}
+	.item :global(.body) {
+		padding-bottom: 0.4rem;
+	}
+	.item > p {
+		margin: 0 0 1.25rem;
 	}
 </style>
