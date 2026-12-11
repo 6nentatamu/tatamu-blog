@@ -1,4 +1,4 @@
-/* よくあるブログの配色：無彩色の灰、濃い緑のヘッダーと見出しの帯、黄色の引き立て色。珊瑚は広告と「今年」だけ。
+/* 配色（2026-12-12）：白と墨色の読みもの型。色は広告の珊瑚と、大事な1文の黄色いマーカーだけ。リンクは青。珊瑚は広告と「今年」だけ。
    editorial/デザイン基準.md を参照。 */
 
 :root {
@@ -6,23 +6,23 @@
 	--bg: #ffffff;
 	--canvas: #f2f2f2;
 	--grid: transparent;
-	--text: #333333;
+	--text: #222222;
 	--muted: #555555;
 	--line: #e0e0e0;
 	--rule: #e0e0e0;
 	--subtle: #f5f5f5;
 	--card: #ffffff;
-	--accent: #0f5c4d;
-	--on-accent: #fff;
+	--accent: #222222;
+	--on-accent: #ffffff;
 	--header-bg: #ffffff;
 	--on-header: #333333;
-	--sub: #eef5f2;
-	--on-sub: #0f5c4d;
-	--h2-bg: #f2f2f2;
-	--h2-ink: #333333;
-	--link: #0f5c4d;
-	--accent-soft: #eef5f2;
-	--accent-strong: #0a4438;
+	--sub: #f3f3f3;
+	--on-sub: #222222;
+	--h2-bg: transparent;
+	--h2-ink: #111111;
+	--link: #1a5fd0;
+	--accent-soft: #f6f6f6;
+	--accent-strong: #111111;
 	--deadline: #ff6b4a;
 	--on-deadline: #1b1b1b;
 	--deadline-ink: #b93216;
@@ -39,17 +39,17 @@
 	--memo-soft: #faf6ec;
 	--marker: transparent;
 	--key-marker: #fde68a;
-	--answer-bg: #0a4438;
+	--answer-bg: #1f1f1f;
 	--on-answer: #ffffff;
 	--page: #f2f2f2;
 	--mincho: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
 	--sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
-	--c-prequel: #666666;
-	--c-concept: #2a6f97;
-	--c-design: #6a4c93;
-	--c-setup: #0f5c4d;
-	--c-operation: #9a6a12;
-	--c-monthly: #1f7a8c;
+	--c-prequel: #555555;
+	--c-concept: #555555;
+	--c-design: #555555;
+	--c-setup: #555555;
+	--c-operation: #555555;
+	--c-monthly: #555555;
 	--measure: 720px;
 	--wide: 1080px;
 	color-scheme: light;
@@ -65,17 +65,17 @@
 		--rule: #3a3a3a;
 		--subtle: #2a2a2a;
 		--card: #222222;
-		--accent: #4fb89f;
-		--on-accent: #0b1512;
-		--link: #7dd6c0;
-		--accent-soft: #1d2a26;
+		--accent: #e6e6e6;
+		--on-accent: #111111;
+		--link: #8ab4ff;
+		--accent-soft: #2a2a2a;
 		--header-bg: #1f1f1f;
 		--on-header: #e6e6e6;
-		--sub: #1d2a26;
-		--on-sub: #7dd6c0;
-		--h2-bg: #2a2a2a;
-		--h2-ink: #e6e6e6;
-		--accent-strong: #7dd6c0;
+		--sub: #2c2c2c;
+		--on-sub: #e6e6e6;
+		--h2-bg: transparent;
+		--h2-ink: #f2f2f2;
+		--accent-strong: #ffffff;
 		--deadline: #ff7a5c;
 		--on-deadline: #1b1b1b;
 		--deadline-ink: #ff9a82;
@@ -91,15 +91,15 @@
 		--memo: #e0b25a;
 		--memo-soft: #25200f;
 		--key-marker: rgba(224, 178, 90, 0.5);
-		--answer-bg: #7dd6c0;
-		--on-answer: #0b1512;
+		--answer-bg: #f2f2f2;
+		--on-answer: #111111;
 		--page: #1a1a1a;
-		--c-prequel: #b3b3b3;
-		--c-concept: #7fc0e6;
-		--c-design: #c3a6ee;
-		--c-setup: #4fb89f;
-		--c-operation: #e0b25a;
-		--c-monthly: #6fd0e0;
+		--c-prequel: #a8a8a8;
+		--c-concept: #a8a8a8;
+		--c-design: #a8a8a8;
+		--c-setup: #a8a8a8;
+		--c-operation: #a8a8a8;
+		--c-monthly: #a8a8a8;
 		color-scheme: dark;
 	}
 }
@@ -219,18 +219,17 @@ main.container.prose {
 	position: relative;
 }
 
-/* 見出し：h2＝薄い灰色の帯＋左に緑の線＋黒い文字。h3＝左に細い線の太字。本文は見出しより細い色 */
+/* 見出し（2026-12-12）：note などいまの読みもの型。h2＝帯や線なしの大きな太字、上に余白。h3＝太字だけ */
 .prose h2 {
-	font-size: 1.4rem;
+	font-size: 1.6rem;
 	font-weight: 700;
-	line-height: 1.5;
-	margin: 4rem 0 1.6rem;
-	padding: 0.6em 0.9em;
-	background: var(--h2-bg);
+	line-height: 1.45;
+	margin: 4.5rem 0 1.4rem;
+	padding: 0;
+	background: none;
 	border: 0;
-	border-left: 5px solid var(--accent);
-	border-radius: 2px;
 	color: var(--h2-ink);
+	letter-spacing: 0.01em;
 	scroll-margin-top: 1rem;
 }
 
@@ -239,8 +238,8 @@ main.container.prose {
 	font-weight: 700;
 	line-height: 1.55;
 	margin: 3rem 0 0.9rem;
-	padding-left: 0.75rem;
-	border-left: 4px solid var(--accent);
+	padding-left: 0;
+	border-left: 0;
 	color: var(--text);
 	scroll-margin-top: 1rem;
 }

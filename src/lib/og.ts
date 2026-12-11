@@ -5,9 +5,9 @@
 import sharp from 'sharp';
 
 const FONT = "'Yu Gothic UI','Yu Gothic','Meiryo','Hiragino Sans','Noto Sans JP',sans-serif";
-const INK = '#1c2421';
-const MUTED = '#59645f';
-const GREEN = '#0f5c4d';
+const INK = '#222222';
+const MUTED = '#555555';
+const GREEN = '#222222';
 
 export type OgOpts = {
 	title: string;
