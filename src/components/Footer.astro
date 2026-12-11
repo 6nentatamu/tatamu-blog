@@ -18,23 +18,34 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+	/* Cocoon の .footer：白・margin-top 20px・padding 8px 0。フッターメニューは 14px、コピーライトは中央 */
 	.site-footer {
-		margin-top: 4rem;
-		padding: 2rem 1rem 3rem;
+		margin-top: 20px;
+		padding: 8px 0 16px;
 		background: var(--bg);
-		border-top: 1px solid var(--line);
-		color: var(--muted);
-		font-size: 0.875rem;
+		color: var(--text);
+		font-size: 14px;
 		text-align: center;
 	}
 	nav {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.5rem 1.25rem;
-		margin-bottom: 1rem;
+		margin-bottom: 8px;
 	}
-	a {
+	nav a {
+		padding: 0.4em 1em;
+		border-left: 1px solid var(--line);
 		color: var(--text);
+		text-decoration: none;
+	}
+	nav a:last-child {
+		border-right: 1px solid var(--line);
+	}
+	nav a:hover {
+		background-color: var(--hover);
+	}
+	p {
+		margin: 8px 0 0;
 	}
 </style>

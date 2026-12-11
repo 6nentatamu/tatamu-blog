@@ -1,94 +1,100 @@
 ---
-// 記事カード（部の名前・タイトル・読了時間）。2026-10-21 会議：画像内にもタイトルがあり2回読ませるため、一覧は文字だけ
+// エントリーカード（Cocoon の既定：サムネイル左・題名・抜粋・日付）
 import type { CollectionEntry } from 'astro:content';
-import { partLabel } from '../data/categories';
-import { ogPath, readingMinutes } from '../lib/posts';
+import { jpDate, ogPath } from '../lib/posts';
 
 interface Props {
 	post: CollectionEntry<'posts'>;
 	compact?: boolean;
 }
-const { post, compact = false } = Astro.props;
+const { post } = Astro.props;
+const showDate = post.data.category !== 'monthly';
 ---
 
-<article class:list={['card', { compact }]} style={`--cat: var(--c-${post.data.category})`}>
-	<a class="thumb" href={`/posts/${post.id}/`} tabindex="-1" aria-hidden="true">
-		<img src={ogPath(post)} alt="" width="1200" height="630" loading="lazy" />
-	</a>
-	<div class="body">
-		<p class="part">{partLabel(post.data.category)}</p>
-		<h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
-		<p class="meta">
-			<span>{readingMinutes(post)}分で読めます</span>
-		</p>
-	</div>
-</article>
+<a class="a-wrap" href={`/posts/${post.id}/`}>
+	<article class="entry-card">
+		<figure class="thumb">
+			<img src={ogPath(post)} alt="" width="1200" height="630" loading="lazy" />
+		</figure>
+		<div class="content">
+			<h3 class="title">{post.data.title}</h3>
+			<p class="snippet">{post.data.description}</p>
+		</div>
+		{showDate && <p class="meta"><time datetime={post.data.pubDate.toISOString()}>{jpDate(post.data.pubDate)}</time></p>}
+	</article>
+</a>
 
 <style>
-	.card {
-		border-bottom: 1px solid var(--line);
-		display: flex;
-		align-items: flex-start;
-		gap: 0.9rem;
-		padding: 1rem 0;
+	/* .a-wrap：padding 1.5%、hover #f5f8fa */
+	.a-wrap {
+		display: block;
+		text-decoration: none;
+		color: var(--text);
+		padding: 1.5%;
+		transition: all 0.3s ease-in-out;
+	}
+	.a-wrap:hover {
+		background-color: var(--hover);
+		color: var(--text);
+	}
+	.entry-card {
+		position: relative;
+		display: grid;
+		grid-template-columns: 120px minmax(0, 1fr);
+		column-gap: 10px;
+		align-items: start;
+		padding-bottom: 1.2em;
+	}
+	@media (min-width: 700px) {
+		.entry-card {
+			grid-template-columns: 320px minmax(0, 1fr);
+		}
 	}
 	.thumb {
-		flex: none;
-		width: 112px;
-		aspect-ratio: 16 / 9;
-		border: 1px solid var(--line);
-		border-radius: 4px;
-		overflow: hidden;
-		background: var(--subtle);
+		margin: 3px 0 0.4em;
 	}
 	.thumb img {
 		display: block;
 		width: 100%;
-		height: 100%;
-		object-fit: cover;
+		height: auto;
 		margin: 0;
 	}
-	.body {
-		flex: 1;
+	.content {
 		min-width: 0;
 	}
-	.card .part {
-		margin: 0 0 0.25rem;
-		font-size: 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		color: var(--on-sub);
-		background: var(--sub);
-		border-radius: 3px;
-		padding: 0 0.55em;
-		width: fit-content;
-		line-height: 1.7;
-	}
-	.card h3 {
-		font-size: 1rem;
-		font-weight: 700;
+	/* 題名：18px 太字・行間1.6・3行まで */
+	.entry-card .title {
+		font-size: 18px;
+		font-weight: bold;
 		line-height: 1.6;
-		margin: 0 0 0.3rem;
-		/* 一覧を .prose の中に置くので、本文用の h3（左線・余白）を打ち消す */
+		margin: 0 0 0.4em;
 		padding: 0;
 		border: 0;
 		background: none;
-		margin-top: 0;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
-	h3 a {
-		color: var(--text);
-		text-decoration: none;
+	/* 抜粋：0.8em・行間1.3・4行まで */
+	.snippet {
+		font-size: 0.8em;
+		line-height: 1.3;
+		margin: 0 0 0.4em;
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
-	h3 a:hover {
-		color: var(--link);
-		text-decoration: underline;
-	}
-	.card .meta {
+	/* 日付：右下・0.7em */
+	.meta {
+		position: absolute;
+		bottom: 0;
+		right: 0;
 		margin: 0;
-		font-size: 0.8rem;
-		color: var(--muted);
-	}
-	.compact h3 {
-		font-size: 0.95rem;
+		font-size: 0.7em;
+		line-height: 1;
+		text-align: right;
+		padding: 2px;
 	}
 </style>

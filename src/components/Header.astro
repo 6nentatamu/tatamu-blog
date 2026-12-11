@@ -1,8 +1,7 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { SITE_TITLE, TAGLINE } from '../consts';
 import { CATEGORIES } from '../data/categories';
 import { getPosts } from '../lib/posts';
-import SixYearScale from './SixYearScale.astro';
 
 // calm: 前日譚のページでは「今年」の強調（珊瑚）を出さない
 const { calm = false } = Astro.props;
@@ -25,12 +24,25 @@ const path = Astro.url.pathname;
 ---
 
 <header class="site-header">
-	<div class="inner">
-		<div class="brand">
-			<a class="site-title mincho" href="/"><img src="/favicon.svg" alt="" aria-hidden="true" width="28" height="28" />{SITE_TITLE}</a>
-			<a class="gauge" href="/hajimeni/"><SixYearScale size="mini" calm={calm} /></a>
-		</div>
-		<nav class="menu-wide" aria-label="メイン">
+	<div class="logo">
+		<a class="site-name-text-link" href="/"><span class="site-name-text">{SITE_TITLE}</span></a>
+		<p class="tagline">{TAGLINE}</p>
+	</div>
+	<nav class="menu-wide navi" aria-label="メイン">
+		{
+			links.map((l) => (
+				<a href={l.href} class={isActive(l) ? 'active' : undefined}>
+					{l.label}
+				</a>
+			))
+		}
+	</nav>
+	<details class="menu-narrow">
+		<summary>
+			<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2" /></svg>
+			メニュー
+		</summary>
+		<nav aria-label="メイン（スマホ）">
 			{
 				links.map((l) => (
 					<a href={l.href} class={isActive(l) ? 'active' : undefined}>
@@ -39,137 +51,109 @@ const path = Astro.url.pathname;
 				))
 			}
 		</nav>
-		<details class="menu-narrow">
-			<summary>
-				<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2" /></svg>
-				メニュー
-			</summary>
-			<nav aria-label="メイン（スマホ）">
-				{
-					links.map((l) => (
-						<a href={l.href} class={isActive(l) ? 'active' : undefined}>
-							{l.label}
-						</a>
-					))
-				}
-			</nav>
-		</details>
-	</div>
+	</details>
 </header>
 
 <style>
+	/* Cocoon：センターロゴ。サイト名 28px・標準の太さ・中央、キャッチ 14px 中央、その下にグローバルナビ */
 	.site-header {
 		background: var(--header-bg);
-		color: var(--on-header);
-		border-bottom: 3px solid var(--accent);
+		color: var(--text);
 	}
-	.inner {
+	.logo {
+		text-align: center;
+		padding: 20px 0 0;
+	}
+	.site-name-text-link {
+		color: var(--text);
+		text-decoration: none;
+		font-weight: normal;
+		padding: 0 1em;
+	}
+	.site-name-text-link:hover {
+		color: inherit;
+	}
+	.site-name-text {
+		font-size: 28px;
+	}
+	.tagline {
+		text-align: center;
+		font-size: 14px;
+		margin: 0.6em 1em 10px;
+		line-height: 1.8;
+	}
+	/* グローバルナビ：項目 176px×60px・16px・hover #f5f8fa */
+	.navi {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		background: var(--bg);
 		max-width: var(--wide);
 		margin: 0 auto;
-		padding: 0.75rem 1rem;
+	}
+	.navi a {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem 1.5rem;
-	}
-	.brand {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.3rem 1rem;
-		min-width: 0;
-	}
-	.gauge {
+		justify-content: center;
+		width: 176px;
+		height: 60px;
+		font-size: 16px;
+		color: var(--text);
 		text-decoration: none;
-		background: var(--bg);
-		border-radius: 6px;
-		padding: 0.2rem 0.6rem;
+		transition: all 0.3s ease-in-out;
 	}
-	@media (max-width: 699px) {
-		.gauge {
-			display: none;
-		}
+	.navi a:hover {
+		background-color: var(--hover);
+		color: var(--text);
 	}
-	.site-title {
-		font-weight: 700;
-		font-size: 1.2rem;
-		letter-spacing: 0.04em;
-		color: var(--on-header);
-		text-decoration: none;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
+	.navi a.active {
+		font-weight: bold;
 	}
-	.site-title img {
-		display: block;
-		height: 28px;
-		width: 28px;
-	}
-	nav {
-		display: flex;
-		gap: 1rem;
-		min-width: 0;
-		max-width: 100%;
-		font-size: 0.95rem;
-	}
-	nav a {
-		color: var(--on-header);
-		text-decoration: none;
-		padding: 0.25rem 0;
-		border-bottom: 2px solid transparent;
-		font-weight: 500;
-		white-space: nowrap;
-	}
-	nav a:hover,
-	nav a.active {
-		color: var(--on-header);
-		border-bottom-color: var(--accent);
-	}
-	/* 768px以上は横並び、未満は <details> で開閉 */
+	/* 1024px 以上は横並び、未満は <details> で開閉 */
 	.menu-narrow {
 		display: none;
+		padding: 0 1rem 1rem;
 	}
 	.menu-narrow summary {
 		cursor: pointer;
 		list-style: none;
-		display: inline-flex;
+		display: flex;
 		align-items: center;
+		justify-content: center;
 		gap: 0.5rem;
-		padding: 0.3rem 0.8rem;
-		border: 1px solid var(--on-header);
-		border-radius: 6px;
-		font-size: 0.9rem;
-		font-weight: 700;
-		color: var(--on-header);
+		padding: 0.5rem 0.8rem;
+		font-size: 16px;
+		color: var(--text);
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
 	}
 	.menu-narrow summary::-webkit-details-marker {
 		display: none;
 	}
 	.menu-narrow nav {
+		display: flex;
 		flex-direction: column;
-		gap: 0;
-		margin-top: 0.5rem;
-		border-top: 1px solid var(--on-header);
 	}
 	.menu-narrow nav a {
 		padding: 0.7rem 0.2rem;
 		border-bottom: 1px solid var(--line);
+		font-size: 16px;
+		color: var(--text);
+		text-decoration: none;
+		text-align: center;
 	}
 	.menu-narrow nav a.active {
-		border-bottom-color: var(--accent);
-		color: var(--on-header);
-		font-weight: 700;
+		font-weight: bold;
 	}
-	@media (max-width: 767px) {
+	@media (max-width: 1023px) {
 		.menu-wide {
 			display: none;
 		}
 		.menu-narrow {
 			display: block;
 		}
-		.menu-narrow[open] {
-			flex-basis: 100%;
+		.site-name-text {
+			font-size: 22px;
 		}
 	}
 </style>

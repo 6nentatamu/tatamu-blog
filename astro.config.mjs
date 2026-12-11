@@ -3,6 +3,8 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { readdirSync, readFileSync } from 'node:fs';
+import { satteri } from '@astrojs/markdown-satteri';
+import { hastToc } from './src/lib/hast-toc.mjs';
 
 // 「使ったサービス一覧」と記事0本のカテゴリはサイトマップに入れない（ページ側は noindex）
 const catCount = {};
@@ -23,6 +25,7 @@ const excluded = new Set([
 export default defineConfig({
 	site: 'https://tatamu-hojin.com',
 	trailingSlash: 'always',
+	markdown: { processor: satteri({ hastPlugins: [hastToc()] }) },
 	integrations: [mdx(), sitemap({
 			filter: (page) => !page.includes('/preview/') && !excluded.has(decodeURIComponent(new URL(page).pathname)),
 		})],

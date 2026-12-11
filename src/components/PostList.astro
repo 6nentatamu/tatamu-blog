@@ -1,5 +1,5 @@
 ---
-// 記事一覧（文字だけのリスト）
+// 記事一覧（Cocoon の .list：エントリーカードを縦に並べる、間隔 1em）
 import type { CollectionEntry } from 'astro:content';
 import PostCard from './PostCard.astro';
 
@@ -7,17 +7,20 @@ interface Props {
 	posts: CollectionEntry<'posts'>[];
 	cols?: 2 | 3;
 }
-const { posts, cols = 2 } = Astro.props;
+const { posts } = Astro.props;
 ---
 
 {posts.length === 0 && <p class="empty">まだ記事はありません。</p>}
-<div class:list={['grid', `c${cols}`]}>
-	{posts.map((p) => <PostCard post={p} compact={cols === 3} />)}
+<div class="list">
+	{posts.map((p) => <PostCard post={p} />)}
 </div>
 
 <style>
-	.grid {
-		border-top: 1px solid var(--line);
+	.list {
+		display: flex;
+		flex-direction: column;
+		row-gap: 1em;
+		margin-bottom: 3em;
 	}
 	.empty {
 		color: var(--muted);
