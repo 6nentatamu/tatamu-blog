@@ -1,4 +1,5 @@
 ---
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import PostCard from '../../components/PostCard.astro';
 import { CATEGORIES, type CategoryId } from '../../data/categories';
 import { CATEGORY_INTROS, POST_POINTS } from '../../data/categoryGuides';
@@ -20,6 +21,7 @@ const list =
 
 <Base title={cat.name} description={cat.lead} noindex={list.length === 0}>
 	<main class="container prose">
+		<Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: cat.name }]} />
 		<h1>{cat.name}</h1>
 		<p class="lead">{cat.lead}</p>
 		{CATEGORY_INTROS[cat.id].map((t) => <p>{t}</p>)}

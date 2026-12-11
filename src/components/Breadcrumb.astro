@@ -1,0 +1,46 @@
+---
+// パンくず。最後の項目だけリンクなし
+interface Props {
+	items: { name: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="crumbs" aria-label="パンくずリスト">
+	<ol>
+		{
+			items.map((it) => (
+				<li>{it.href ? <a href={it.href}>{it.name}</a> : <span aria-current="page">{it.name}</span>}</li>
+			))
+		}
+	</ol>
+</nav>
+
+<style>
+	.crumbs {
+		font-size: 0.78rem;
+		color: var(--muted);
+		margin: 0 0 0.75rem;
+	}
+	ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.15rem 0.4rem;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	li + li::before {
+		content: '＞';
+		margin-right: 0.4rem;
+		font-size: 0.7rem;
+	}
+	a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	a:hover {
+		color: var(--link);
+		text-decoration: underline;
+	}
+</style>

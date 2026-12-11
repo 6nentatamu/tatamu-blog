@@ -4,16 +4,17 @@ import type { CollectionEntry } from 'astro:content';
 import KeyNumbers from '../components/KeyNumbers.astro';
 import PrequelBridge from '../components/PrequelBridge.astro';
 import SourcesBox from '../components/SourcesBox.astro';
-import { CURRENT_YEAR, TOTAL_YEARS } from '../consts';
+import { AUTHOR, CURRENT_YEAR, SITE_TITLE, TOTAL_YEARS } from '../consts';
 import PostList from '../components/PostList.astro';
 import PrNotice from '../components/PrNotice.astro';
 import ProfileBox from '../components/ProfileBox.astro';
 import SeriesNav from '../components/SeriesNav.astro';
-import ShareX from '../components/ShareX.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Toc from '../components/Toc.astro';
-import { partLabel } from '../data/categories';
-import { ogPath, readingMinutes } from '../lib/posts';
+import { categoryOf, partLabel } from '../data/categories';
+import { jpDate, ogPath, readingMinutes } from '../lib/posts';
 import Base from './Base.astro';
 
 interface Props {
@@ -31,17 +32,56 @@ const year = (category === 'monthly' && post.data.year) || CURRENT_YEAR;
 // 前日譚のページでは「今年」の強調（珊瑚）を出さない
 const calm = category === 'prequel';
 const image = ogPath(post);
+const { pubDate } = post.data;
+const showDates = category !== 'monthly';
+const catName = categoryOf(category).name;
+const abs = (path: string) => new URL(path, Astro.site).toString();
+const pageUrl = abs(Astro.url.pathname);
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		headline: title,
+		description,
+		datePublished: pubDate.toISOString(),
+		dateModified: (updatedDate ?? pubDate).toISOString(),
+		image: abs(image),
+		author: { '@type': 'Person', name: AUTHOR },
+		publisher: { '@type': 'Organization', name: SITE_TITLE },
+		mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'ホーム', item: abs('/') },
+			{ '@type': 'ListItem', position: 2, name: catName, item: abs(`/category/${category}/`) },
+			{ '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+		],
+	},
+];
 ---
 
 <Base title={title} description={description} image={image} calm={calm}>
+	{jsonLd.map((d) => <script slot="head" type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
 	<div class="post-layout">
 		<main class="prose">
+			<Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: catName, href: `/category/${category}/` }, { name: title }]} />
 			<article class="sheet">
 				<p class="post-meta" style={`--cat: var(--c-${category})`}>
 					<a class="part" href={`/category/${category}/`}>{partLabel(category)}</a>
 					<span>{readingMinutes(post)}分で読めます</span>
 				</p>
 				<h1>{title}</h1>
+				{
+					showDates && (
+						<p class="dates">
+							<time datetime={pubDate.toISOString()}>公開 {jpDate(pubDate)}</time>
+							{updatedDate && <time datetime={updatedDate.toISOString()}>更新 {jpDate(updatedDate)}</time>}
+						</p>
+					)
+				}
+				<img class="eyecatch" src={image} alt="" width="1200" height="630" loading="eager" />
 				<p class:list={['year-badge', { calm }]}>
 					<span class:list={['yr-cells', { calm }]} aria-hidden="true">
 						{Array.from({ length: TOTAL_YEARS }, (_, i) => (
@@ -79,7 +119,7 @@ const image = ogPath(post);
 						</section>
 					)
 				}
-				<ShareX title={title} />
+				<ShareButtons title={title} />
 			</div>
 		</main>
 		<Sidebar />
@@ -156,6 +196,22 @@ const image = ogPath(post);
 	}
 	.year-badge.calm b {
 		color: var(--accent);
+	}
+	.dates {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1rem;
+		margin: -0.5rem 0 1rem;
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+	.eyecatch {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1200 / 630;
+		border-radius: 6px;
+		margin: 0 0 1.5rem;
 	}
 	h1 {
 		font-size: clamp(1.55rem, 5.2vw, 2.1rem);
