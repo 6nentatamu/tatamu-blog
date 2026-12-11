@@ -18,7 +18,9 @@ Cookie はブラウザの設定で無効にできます。Google アナリティ
 
 当ブログは、第三者配信の広告サービス「Google アドセンス」を利用することがあります。Google などの第三者配信事業者は、Cookie を使って、利用者が当ブログやほかのサイトに過去にアクセスしたときの情報に基づいて広告を配信します。
 
-Google が広告 Cookie を使うことで、Google やそのパートナーは、当ブログやほかのサイトへのアクセス情報に基づいて広告を配信できます。利用者は、Google の「広告設定」でパーソナライズ広告を無効にできます。詳しくは、Google の「広告に関するポリシー」をご覧ください。
+Google が広告 Cookie を使うことで、Google やそのパートナーは、当ブログやほかのサイトへのアクセス情報に基づいて広告を配信できます。利用者は、Google の[「広告設定」](https://adssettings.google.com/)でパーソナライズ広告を無効にできます。詳しくは、Google の[「広告に関するポリシー」](https://policies.google.com/technologies/ads?hl=ja)をご覧ください。
+
+第三者配信事業者の Cookie によるパーソナライズ広告は、[www.aboutads.info](https://www.aboutads.info/choices/) のページで無効にできます。Google がパートナーのサイトやアプリからの情報をどのように使うかは、[Google のページ](https://policies.google.com/technologies/partners?hl=ja)で説明されています。
 
 ## お問い合わせで取得する情報について
 
