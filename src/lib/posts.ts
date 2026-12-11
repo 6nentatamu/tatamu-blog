@@ -44,3 +44,13 @@ export function relatedPosts(posts: CollectionEntry<'posts'>[], post: Collection
 		.slice(0, n)
 		.map((x) => x.p);
 }
+
+// 「2026年12月11日」の形（日本時間）
+export function jpDate(d: Date) {
+	const p = Object.fromEntries(
+		new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric' })
+			.formatToParts(d)
+			.map((x) => [x.type, x.value]),
+	);
+	return `${p.year}年${p.month}月${p.day}日`;
+}
