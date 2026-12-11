@@ -1,19 +1,23 @@
-/* 白い紙面と深緑1色。読む構造（見出し・区切り・余白）で強弱を付ける。珊瑚は広告と「今年」の1点だけ。
+/* よくあるブログの配色：無彩色の灰、濃い緑のヘッダーと見出しの帯、黄色の引き立て色。珊瑚は広告と「今年」だけ。
    editorial/デザイン基準.md を参照。 */
 
 :root {
 	/* 方針：白地・深緑1色・見出しは文字の大小と細線だけ。珊瑚は「今年／締切」の1点にだけ使う */
 	--bg: #ffffff;
-	--canvas: #eef3f1;
+	--canvas: #f2f2f2;
 	--grid: transparent;
-	--text: #1c2421;
-	--muted: #59645f;
-	--line: #e2e8e5;
-	--rule: #e2e8e5;
-	--subtle: #f1f5f3;
+	--text: #333333;
+	--muted: #666666;
+	--line: #e0e0e0;
+	--rule: #e0e0e0;
+	--subtle: #f5f5f5;
 	--card: #ffffff;
 	--accent: #0f5c4d;
 	--on-accent: #fff;
+	--header-bg: #0f5c4d;
+	--on-header: #ffffff;
+	--sub: #e8a317;
+	--on-sub: #1b1b1b;
 	--link: #0f5c4d;
 	--accent-soft: #eef5f2;
 	--accent-strong: #0a4438;
@@ -22,7 +26,7 @@
 	--deadline-ink: #b93216;
 	--deadline-soft: #fff0eb;
 	--aff-bg: #ffffff;
-	--aff-ink: #1c2421;
+	--aff-ink: #333333;
 	--aff-line: #b93216;
 	--aff-tab: #ff6b4a;
 	--on-aff-tab: #1b1b1b;
@@ -35,10 +39,10 @@
 	--key-marker: #fde68a;
 	--answer-bg: #0a4438;
 	--on-answer: #ffffff;
-	--page: #f5f8f7;
+	--page: #f2f2f2;
 	--mincho: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
 	--sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
-	--c-prequel: #5f6f68;
+	--c-prequel: #666666;
 	--c-concept: #2a6f97;
 	--c-design: #6a4c93;
 	--c-setup: #0f5c4d;
@@ -51,25 +55,27 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #131d1a;
-		--canvas: #0b1110;
-		--text: #e9efec;
-		--muted: #a2afa9;
-		--line: #26332f;
-		--rule: #26332f;
-		--subtle: #1b2723;
-		--card: #131d1a;
+		--bg: #222222;
+		--canvas: #1a1a1a;
+		--text: #e6e6e6;
+		--muted: #a8a8a8;
+		--line: #3a3a3a;
+		--rule: #3a3a3a;
+		--subtle: #2a2a2a;
+		--card: #222222;
 		--accent: #4fb89f;
 		--on-accent: #0b1512;
 		--link: #7dd6c0;
-		--accent-soft: #15251f;
+		--accent-soft: #1d2a26;
+		--header-bg: #0d2a24;
+		--sub: #f0b93a;
 		--accent-strong: #7dd6c0;
 		--deadline: #ff7a5c;
 		--on-deadline: #1b1b1b;
 		--deadline-ink: #ff9a82;
 		--deadline-soft: #2c1c17;
-		--aff-bg: #131d1a;
-		--aff-ink: #e9efec;
+		--aff-bg: #222222;
+		--aff-ink: #e6e6e6;
 		--aff-line: #ff9a82;
 		--aff-tab: #ff7a5c;
 		--on-aff-tab: #1b1b1b;
@@ -81,8 +87,8 @@
 		--key-marker: rgba(224, 178, 90, 0.5);
 		--answer-bg: #7dd6c0;
 		--on-answer: #0b1512;
-		--page: #16201d;
-		--c-prequel: #a9b8b1;
+		--page: #1a1a1a;
+		--c-prequel: #b3b3b3;
 		--c-concept: #7fc0e6;
 		--c-design: #c3a6ee;
 		--c-setup: #4fb89f;
@@ -207,17 +213,17 @@ main.container.prose {
 	position: relative;
 }
 
-/* 見出し：h2＝淡い緑の面＋左の太い深緑線（節の頭がひと目で分かる）。h3＝左に細い線の太字。本文は見出しより細い色 */
+/* 見出し：h2＝濃い緑の帯＋白い文字。h3＝左に細い線の太字。本文は見出しより細い色 */
 .prose h2 {
-	font-size: 1.5rem;
+	font-size: 1.4rem;
 	font-weight: 700;
 	line-height: 1.5;
-	margin: 4.25rem 0 1.6rem;
-	padding: 0.7rem 1rem 0.7rem 1.1rem;
-	background: var(--accent-soft);
-	border-left: 6px solid var(--accent);
-	border-radius: 0 8px 8px 0;
-	color: var(--text);
+	margin: 4rem 0 1.6rem;
+	padding: 0.6em 0.9em;
+	background: var(--accent);
+	border: 0;
+	border-radius: 4px;
+	color: var(--on-accent);
 	scroll-margin-top: 1rem;
 }
 

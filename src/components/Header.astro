@@ -59,8 +59,8 @@ const path = Astro.url.pathname;
 
 <style>
 	.site-header {
-		border-bottom: 1px solid var(--line);
-		background: var(--bg);
+		background: var(--header-bg);
+		color: var(--on-header);
 	}
 	.inner {
 		max-width: var(--wide);
@@ -81,6 +81,9 @@ const path = Astro.url.pathname;
 	}
 	.gauge {
 		text-decoration: none;
+		background: var(--bg);
+		border-radius: 6px;
+		padding: 0.2rem 0.6rem;
 	}
 	@media (max-width: 699px) {
 		.gauge {
@@ -91,7 +94,7 @@ const path = Astro.url.pathname;
 		font-weight: 700;
 		font-size: 1.2rem;
 		letter-spacing: 0.04em;
-		color: var(--text);
+		color: var(--on-header);
 		text-decoration: none;
 		display: inline-flex;
 		align-items: center;
@@ -110,7 +113,7 @@ const path = Astro.url.pathname;
 		font-size: 0.95rem;
 	}
 	nav a {
-		color: var(--muted);
+		color: var(--on-header);
 		text-decoration: none;
 		padding: 0.25rem 0;
 		border-bottom: 2px solid transparent;
@@ -119,8 +122,8 @@ const path = Astro.url.pathname;
 	}
 	nav a:hover,
 	nav a.active {
-		color: var(--text);
-		border-bottom-color: var(--accent);
+		color: var(--on-header);
+		border-bottom-color: var(--on-header);
 	}
 	/* 768px以上は横並び、未満は <details> で開閉 */
 	.menu-narrow {
@@ -133,11 +136,11 @@ const path = Astro.url.pathname;
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.3rem 0.8rem;
-		border: 1px solid var(--line);
+		border: 1px solid var(--on-header);
 		border-radius: 6px;
 		font-size: 0.9rem;
 		font-weight: 700;
-		color: var(--text);
+		color: var(--on-header);
 	}
 	.menu-narrow summary::-webkit-details-marker {
 		display: none;
@@ -146,15 +149,15 @@ const path = Astro.url.pathname;
 		flex-direction: column;
 		gap: 0;
 		margin-top: 0.5rem;
-		border-top: 1px solid var(--line);
+		border-top: 1px solid var(--on-header);
 	}
 	.menu-narrow nav a {
 		padding: 0.7rem 0.2rem;
-		border-bottom: 1px solid var(--line);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 	}
 	.menu-narrow nav a.active {
-		border-bottom-color: var(--line);
-		color: var(--accent);
+		border-bottom-color: var(--on-header);
+		color: var(--on-header);
 		font-weight: 700;
 	}
 	@media (max-width: 767px) {
