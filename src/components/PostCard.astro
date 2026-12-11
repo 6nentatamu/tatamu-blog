@@ -2,7 +2,7 @@
 // 記事カード（部の名前・タイトル・読了時間）。2026-10-21 会議：画像内にもタイトルがあり2回読ませるため、一覧は文字だけ
 import type { CollectionEntry } from 'astro:content';
 import { partLabel } from '../data/categories';
-import { readingMinutes } from '../lib/posts';
+import { ogPath, readingMinutes } from '../lib/posts';
 
 interface Props {
 	post: CollectionEntry<'posts'>;
@@ -12,6 +12,9 @@ const { post, compact = false } = Astro.props;
 ---
 
 <article class:list={['card', { compact }]} style={`--cat: var(--c-${post.data.category})`}>
+	<a class="thumb" href={`/posts/${post.id}/`} tabindex="-1" aria-hidden="true">
+		<img src={ogPath(post)} alt="" width="1200" height="630" loading="lazy" />
+	</a>
 	<div class="body">
 		<p class="part">{partLabel(post.data.category)}</p>
 		<h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
@@ -24,9 +27,30 @@ const { post, compact = false } = Astro.props;
 <style>
 	.card {
 		border-bottom: 1px solid var(--line);
+		display: flex;
+		align-items: flex-start;
+		gap: 0.9rem;
+		padding: 1rem 0;
+	}
+	.thumb {
+		flex: none;
+		width: 112px;
+		aspect-ratio: 16 / 9;
+		border: 1px solid var(--line);
+		border-radius: 4px;
+		overflow: hidden;
+		background: var(--subtle);
+	}
+	.thumb img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		margin: 0;
 	}
 	.body {
-		padding: 1rem 0;
+		flex: 1;
+		min-width: 0;
 	}
 	.card .part {
 		margin: 0 0 0.25rem;
