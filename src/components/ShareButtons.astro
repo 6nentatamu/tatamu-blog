@@ -30,7 +30,17 @@ const line = `https://social-plugins.line.me/lineit/share?url=${encodeURICompone
 				await navigator.clipboard.writeText(b.dataset.copy ?? location.href);
 				if (msg) msg.textContent = 'コピーしました';
 			} catch {
-				if (msg) msg.textContent = 'コピーできませんでした';
+				// クリップボードの権限がないブラウザ向けの予備の方法
+				const ta = document.createElement('textarea');
+				ta.value = b.dataset.copy ?? location.href;
+				ta.setAttribute('readonly', '');
+				ta.style.position = 'fixed';
+				ta.style.opacity = '0';
+				document.body.appendChild(ta);
+				ta.select();
+				const ok = document.execCommand('copy');
+				ta.remove();
+				if (msg) msg.textContent = ok ? 'コピーしました' : 'コピーできませんでした';
 			}
 			setTimeout(() => {
 				if (msg) msg.textContent = '';
