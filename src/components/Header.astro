@@ -1,16 +1,26 @@
 ---
 import { SITE_TITLE } from '../consts';
+import { CATEGORIES } from '../data/categories';
+import { getPosts } from '../lib/posts';
 import SixYearScale from './SixYearScale.astro';
 
 // calm: 前日譚のページでは「今年」の強調（珊瑚）を出さない
 const { calm = false } = Astro.props;
 
+// 公開記事が1本以上ある部だけをメニューに出す
+const posts = await getPosts();
 const links = [
-	{ href: '/hajimeni/', label: 'はじめに' },
-	{ href: '/series/', label: '連載目次' },
-	{ href: '/category/monthly/', label: '月次収支' },
-	{ href: '/services/', label: '使ったサービス' },
+	{ href: '/', label: 'ホーム', exact: true },
+	...CATEGORIES.filter((c) => posts.some((p) => p.data.category === c.id)).map((c) => ({
+		href: `/category/${c.id}/`,
+		label: c.name,
+		exact: false,
+	})),
+	{ href: '/hajimeni/', label: 'はじめに', exact: false },
+	{ href: '/author/', label: '運営者情報', exact: false },
+	{ href: '/contact/', label: 'お問い合わせ', exact: false },
 ];
+const isActive = (l: { href: string; exact: boolean }) => (l.exact ? path === l.href : path.startsWith(l.href));
 const path = Astro.url.pathname;
 ---
 
@@ -20,15 +30,30 @@ const path = Astro.url.pathname;
 			<a class="site-title mincho" href="/"><img src="/favicon.svg" alt="" aria-hidden="true" width="28" height="28" />{SITE_TITLE}</a>
 			<a class="gauge" href="/hajimeni/"><SixYearScale size="mini" calm={calm} /></a>
 		</div>
-		<nav aria-label="メイン">
+		<nav class="menu-wide" aria-label="メイン">
 			{
 				links.map((l) => (
-					<a href={l.href} class={path.startsWith(l.href) ? 'active' : undefined}>
+					<a href={l.href} class={isActive(l) ? 'active' : undefined}>
 						{l.label}
 					</a>
 				))
 			}
 		</nav>
+		<details class="menu-narrow">
+			<summary>
+				<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2" /></svg>
+				メニュー
+			</summary>
+			<nav aria-label="メイン（スマホ）">
+				{
+					links.map((l) => (
+						<a href={l.href} class={isActive(l) ? 'active' : undefined}>
+							{l.label}
+						</a>
+					))
+				}
+			</nav>
+		</details>
 	</div>
 </header>
 
@@ -82,8 +107,6 @@ const path = Astro.url.pathname;
 		gap: 1rem;
 		min-width: 0;
 		max-width: 100%;
-		overflow-x: auto;
-		white-space: nowrap;
 		font-size: 0.95rem;
 	}
 	nav a {
@@ -92,10 +115,57 @@ const path = Astro.url.pathname;
 		padding: 0.25rem 0;
 		border-bottom: 2px solid transparent;
 		font-weight: 500;
+		white-space: nowrap;
 	}
 	nav a:hover,
 	nav a.active {
 		color: var(--text);
 		border-bottom-color: var(--accent);
+	}
+	/* 768px以上は横並び、未満は <details> で開閉 */
+	.menu-narrow {
+		display: none;
+	}
+	.menu-narrow summary {
+		cursor: pointer;
+		list-style: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.3rem 0.8rem;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var(--text);
+	}
+	.menu-narrow summary::-webkit-details-marker {
+		display: none;
+	}
+	.menu-narrow nav {
+		flex-direction: column;
+		gap: 0;
+		margin-top: 0.5rem;
+		border-top: 1px solid var(--line);
+	}
+	.menu-narrow nav a {
+		padding: 0.7rem 0.2rem;
+		border-bottom: 1px solid var(--line);
+	}
+	.menu-narrow nav a.active {
+		border-bottom-color: var(--line);
+		color: var(--accent);
+		font-weight: 700;
+	}
+	@media (max-width: 767px) {
+		.menu-wide {
+			display: none;
+		}
+		.menu-narrow {
+			display: block;
+		}
+		.menu-narrow[open] {
+			flex-basis: 100%;
+		}
 	}
 </style>
