@@ -61,6 +61,7 @@ const path = Astro.url.pathname;
 	.site-header {
 		background: var(--header-bg);
 		color: var(--on-header);
+		border-bottom: 3px solid var(--accent);
 	}
 	.inner {
 		max-width: var(--wide);
@@ -123,7 +124,7 @@ const path = Astro.url.pathname;
 	nav a:hover,
 	nav a.active {
 		color: var(--on-header);
-		border-bottom-color: var(--on-header);
+		border-bottom-color: var(--accent);
 	}
 	/* 768px以上は横並び、未満は <details> で開閉 */
 	.menu-narrow {
@@ -153,10 +154,10 @@ const path = Astro.url.pathname;
 	}
 	.menu-narrow nav a {
 		padding: 0.7rem 0.2rem;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+		border-bottom: 1px solid var(--line);
 	}
 	.menu-narrow nav a.active {
-		border-bottom-color: var(--on-header);
+		border-bottom-color: var(--accent);
 		color: var(--on-header);
 		font-weight: 700;
 	}
