@@ -162,30 +162,43 @@ h1 {
 	margin: 16px 0;
 }
 
+/* 見出し：べた塗りをやめ、線の太さと文字で強弱を付ける（2色：#333 と #e5e5e5） */
 .prose h2 {
+	position: relative;
 	font-size: 24px;
-	padding: 25px;
-	background-color: var(--subtle);
-	border-radius: var(--radius-s);
+	font-weight: bold;
+	margin-top: 3.5em;
+	padding: 0 0 10px;
+	background: none;
+	border-bottom: 3px solid #e5e5e5;
 	color: var(--h2-ink);
 	scroll-margin-top: 1rem;
 }
+.prose h2::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: -3px;
+	width: 25%;
+	height: 3px;
+	background: #333333;
+}
 
 .prose h3 {
-	font-size: 22px;
-	padding: 12px 20px;
-	border-left: 7px solid var(--mid);
-	border-right: 1px solid var(--line);
-	border-top: 1px solid var(--line);
-	border-bottom: 1px solid var(--line);
+	font-size: 20px;
+	font-weight: bold;
+	padding: 0 0 0 12px;
+	border: none;
+	border-left: 5px solid #333333;
 	scroll-margin-top: 1rem;
 }
 
 .prose h4 {
-	font-size: 20px;
-	padding: 9px 10px;
-	border-top: 2px solid var(--line);
-	border-bottom: 2px solid var(--line);
+	font-size: 18px;
+	font-weight: bold;
+	padding: 0 0 4px;
+	border: none;
+	border-bottom: 1px solid #dddddd;
 	scroll-margin-top: 1rem;
 }
 
@@ -204,28 +217,10 @@ h1 {
 .prose blockquote {
 	position: relative;
 	margin: 1em 40px;
-	background-color: var(--xxx-thin);
-	border: 1px solid var(--line);
-	padding: 1.4em 1.8em;
-}
-.prose blockquote::before,
-.prose blockquote::after {
-	color: #c8c8c8;
-	font-family: serif;
-	position: absolute;
-	font-size: 300%;
-}
-.prose blockquote::before {
-	content: '\201C';
-	line-height: 1.1;
-	left: 10px;
-	top: 0;
-}
-.prose blockquote::after {
-	content: '\201D';
-	line-height: 0;
-	right: 10px;
-	bottom: 0;
+	background: none;
+	border: none;
+	border-left: 4px solid #dddddd;
+	padding: 0.4em 1.2em;
 }
 .prose blockquote p:last-child {
 	margin-bottom: 0;
@@ -243,15 +238,15 @@ h1 {
 .prose td {
 	position: relative;
 	padding: 0.5em;
-	border: 1px solid var(--x-thin);
+	border: none;
+	border-bottom: 1px solid #e5e5e5;
 	text-align: left;
 	vertical-align: top;
 }
 .prose th {
-	background-color: var(--subtle);
-}
-.prose tr:nth-of-type(2n + 1) {
-	background-color: var(--xxx-thin);
+	background: none;
+	font-weight: bold;
+	border-bottom: 2px solid #333333;
 }
 @media (max-width: 699px) {
 	.prose table {
@@ -267,7 +262,8 @@ h1 {
 
 .prose code {
 	font-size: 0.9em;
-	background: var(--subtle);
+	background: none;
+	border: 1px solid #dddddd;
 	padding: 0.1em 0.35em;
 	border-radius: var(--radius-s);
 }
@@ -275,7 +271,8 @@ h1 {
 .prose pre {
 	overflow-x: auto;
 	padding: 1rem;
-	background: var(--subtle);
+	background: none;
+	border: 1px solid #dddddd;
 	border-radius: var(--radius);
 	line-height: 1.6;
 }
@@ -303,7 +300,7 @@ h1 {
 /* 目次：Cocoon の .toc（1px #ccc の枠・0.9em・padding 1em 1.6em・タイトルは中央 1.1em・リンクは本文色で下線なし） */
 .toc {
 	display: table;
-	border: 1px solid var(--border);
+	border: 2px solid #333333;
 	font-size: 0.9em;
 	padding: 1em 1.6em;
 	margin: 1em 0;
@@ -313,6 +310,7 @@ h1 {
 	font-size: 1.1em;
 	text-align: center;
 	display: block;
+	font-weight: bold;
 	padding: 2px 16px;
 	margin: 0;
 }
