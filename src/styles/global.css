@@ -32,6 +32,9 @@
 	--memo: #a8741a;
 	--memo-soft: #faf6ec;
 	--marker: transparent;
+	--key-marker: #fde68a;
+	--answer-bg: #0a4438;
+	--on-answer: #ffffff;
 	--page: #f5f8f7;
 	--mincho: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
 	--sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
@@ -75,6 +78,9 @@
 		--warn-soft: #2a1b17;
 		--memo: #e0b25a;
 		--memo-soft: #25200f;
+		--key-marker: rgba(224, 178, 90, 0.5);
+		--answer-bg: #7dd6c0;
+		--on-answer: #0b1512;
 		--page: #16201d;
 		--c-prequel: #a9b8b1;
 		--c-concept: #7fc0e6;

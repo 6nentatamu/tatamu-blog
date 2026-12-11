@@ -1,0 +1,40 @@
+---
+// <Answer value="年約14.4万円">説明の1文</Answer>　記事の答え（強調の1段目。1記事に1つだけ）
+const { label = '答え', value } = Astro.props;
+---
+
+<div class="answer">
+	<p class="label">{label}</p>
+	<p class="value mincho">{value}</p>
+	<div class="text"><slot /></div>
+</div>
+
+<style>
+	.answer {
+		margin: 1.5rem 0 2rem;
+		padding: 1.1rem 1.25rem 1.2rem;
+		border-radius: 8px;
+		background: var(--answer-bg);
+		color: var(--on-answer);
+	}
+	.label {
+		margin: 0;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		opacity: 0.85;
+	}
+	.value {
+		margin: 0.15rem 0 0.4rem;
+		font-family: var(--mincho);
+		font-size: 2.4rem;
+		font-weight: 700;
+		line-height: 1.2;
+		word-break: auto-phrase;
+		text-wrap: balance;
+	}
+	.text :global(p) {
+		margin: 0;
+		color: var(--on-answer);
+	}
+</style>
