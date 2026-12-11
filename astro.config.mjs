@@ -14,6 +14,7 @@ for (const f of readdirSync('src/content/posts').filter((f) => /\.mdx?$/.test(f)
 }
 const excluded = new Set([
 	'/services/',
+	'/search/',
 	// 記事が0本のカテゴリページも入れない（Search Console でソフト404になった。ページ側は noindex）
 	...['prequel', 'concept', 'design', 'setup', 'operation', 'monthly'].filter((c) => !catCount[c]).map((c) => `/category/${c}/`),
 ]);

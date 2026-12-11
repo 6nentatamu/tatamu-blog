@@ -67,7 +67,7 @@ const jsonLd = [
 	<div class="post-layout">
 		<main class="prose">
 			<Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: catName, href: `/category/${category}/` }, { name: title }]} />
-			<article class="sheet">
+			<article class="sheet" data-pagefind-body>
 				<p class="post-meta" style={`--cat: var(--c-${category})`}>
 					<a class="part" href={`/category/${category}/`}>{partLabel(category)}</a>
 					<span>{readingMinutes(post)}分で読めます</span>
