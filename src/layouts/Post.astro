@@ -24,7 +24,7 @@ interface Props {
 	related: CollectionEntry<'posts'>[];
 }
 const { post, prev, next, headings, related } = Astro.props;
-const { title, description, updatedDate, category, tags, pr, summary, keyNumbers, sources, asOf } =
+const { title, description, updatedDate, category, pr, summary, keyNumbers, sources, asOf } =
 	post.data;
 // 何年目に書いたか：月次は frontmatter の year、それ以外は固定値 CURRENT_YEAR
 const year = (category === 'monthly' && post.data.year) || CURRENT_YEAR;
@@ -62,15 +62,6 @@ const image = ogPath(post);
 				{keyNumbers && keyNumbers.length > 0 && <KeyNumbers items={keyNumbers} />}
 				<Toc headings={headings} />
 				<slot />
-				{
-					tags.length > 0 && (
-						<p class="tags">
-							{tags.map((t) => (
-								<a href={`/tags/${t}/`}>#{t}</a>
-							))}
-						</p>
-					)
-				}
 				<p class="disclaimer">
 					この記事は筆者1人の体験（n=1）です。制度や金額は執筆時点のもので、税務の判断は税理士に、体調の判断は医師にご相談ください。
 				</p>
@@ -193,19 +184,6 @@ const image = ogPath(post);
 		font-size: 1.1rem;
 		line-height: 1.9;
 		white-space: pre-line;
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		font-size: 0.85rem;
-		margin-top: 2rem;
-	}
-	.tags a {
-		text-decoration: none;
-		background: var(--subtle);
-		border-radius: 999px;
-		padding: 0.1rem 0.8rem;
 	}
 	.disclaimer {
 		font-size: 0.8rem;
