@@ -2,6 +2,7 @@
 // エントリーカード（Cocoon の既定：サムネイル左・題名・抜粋・日付）
 import type { CollectionEntry } from 'astro:content';
 import { jpDate, ogPath } from '../lib/posts';
+import { CATEGORIES } from '../data/categories';
 
 interface Props {
 	post: CollectionEntry<'posts'>;
@@ -9,11 +10,13 @@ interface Props {
 }
 const { post } = Astro.props;
 const showDate = post.data.category !== 'monthly';
+const catName = CATEGORIES.find((c) => c.id === post.data.category)?.name;
 ---
 
 <a class="a-wrap" href={`/posts/${post.id}/`}>
 	<article class="entry-card">
 		<figure class="thumb">
+			{catName && <span class="cat-label">{catName}</span>}
 			<img src={ogPath(post)} alt="" width="1200" height="630" loading="lazy" />
 		</figure>
 		<div class="content">
@@ -45,6 +48,7 @@ const showDate = post.data.category !== 'monthly';
 		column-gap: 10px;
 		align-items: start;
 		padding-bottom: 1.2em;
+		border-bottom: 1px solid #e5e5e5;
 	}
 	@media (min-width: 700px) {
 		.entry-card {
@@ -52,7 +56,21 @@ const showDate = post.data.category !== 'monthly';
 		}
 	}
 	.thumb {
+		position: relative;
 		margin: 3px 0 0.4em;
+	}
+	/* カテゴリのラベル：Cocoon と同じ位置（サムネイルの左上）。塗りはせず、白地に細い枠 */
+	.cat-label {
+		position: absolute;
+		top: 6px;
+		left: 6px;
+		padding: 1px 8px;
+		font-size: 11px;
+		line-height: 1.6;
+		background: #ffffff;
+		border: 1px solid #333333;
+		border-radius: 2px;
+		color: #333333;
 	}
 	.thumb img {
 		display: block;

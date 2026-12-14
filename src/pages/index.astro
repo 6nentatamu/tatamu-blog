@@ -14,16 +14,74 @@ const latest = posts.slice(0, 10);
 	<div class="layout">
 		<main class="main">
 			<h1 class="sr-only">{SITE_TITLE}</h1>
+			<section class="intro" aria-label="このブログについて">
+				<p class="intro-title">このブログについて</p>
+				<p class="intro-text">{SITE_DESCRIPTION}</p>
+				<p class="intro-link"><a href="/hajimeni/">はじめての方へ →</a></p>
+			</section>
+			<h2 class="sec">新着記事</h2>
 			<PostList posts={latest} />
-			<p class="more"><a href="/series/">連載目次（全記事）</a></p>
+			<p class="more"><a class="more-btn" href="/series/">すべての記事を見る</a></p>
 		</main>
 		<Sidebar />
 	</div>
 </Base>
 
 <style>
+	/* トップの強弱（2026-12-14）：いちばん強い＝「このブログについて」の濃い枠。見出しは記事のh2と同じ2色の下線。一覧の最後に枠のボタン */
+	.intro {
+		margin: 0 0 2.5em;
+		padding: 20px 24px;
+		border: 2px solid #333333;
+		border-radius: 4px;
+		background: var(--bg);
+	}
+	.intro-title {
+		margin: 0 0 0.4em;
+		font-weight: bold;
+		font-size: 1.1em;
+	}
+	.intro-text {
+		margin: 0 0 0.6em;
+		line-height: 1.8;
+		text-wrap: pretty;
+	}
+	.intro-link {
+		margin: 0;
+		text-align: right;
+		font-weight: bold;
+	}
+	.sec {
+		position: relative;
+		font-size: 20px;
+		font-weight: bold;
+		margin: 0 0 1em;
+		padding: 0 0 8px;
+		border-bottom: 3px solid #e5e5e5;
+	}
+	.sec::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		bottom: -3px;
+		width: 25%;
+		height: 3px;
+		background: #333333;
+	}
 	.more {
 		text-align: center;
-		margin: 0;
+		margin: 0 0 2em;
+	}
+	.more-btn {
+		display: inline-block;
+		padding: 0.8em 2em;
+		border: 2px solid #333333;
+		border-radius: 4px;
+		color: var(--text);
+		font-weight: bold;
+		text-decoration: none;
+	}
+	.more-btn:hover {
+		box-shadow: inset 0 -3px 0 #333333;
 	}
 </style>

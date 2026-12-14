@@ -48,4 +48,11 @@ const year = new Date().getFullYear();
 	p {
 		margin: 8px 0 0;
 	}
+	/* スマホ：リンクの間を詰め、最後の1つだけ次の行に残らないようにする */
+	@media (max-width: 699px) {
+		nav a {
+			padding: 0.4em 0.6em;
+			font-size: 13px;
+		}
+	}
 </style>
