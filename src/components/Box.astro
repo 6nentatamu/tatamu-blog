@@ -3,36 +3,54 @@
 // point・memo＝comment-box（#fefefe の面・1px #ccd の線）、caution＝alert-box（#fdf2f2 の面・1px #f6b9b9 の線）
 // 角丸 4px・padding 20px。Cocoon の FontAwesome アイコンは使わない
 interface Props {
-	kind: 'point' | 'caution' | 'memo';
+	kind: 'point' | 'caution' | 'memo' | 'answer';
 	title: string;
 }
 const { kind, title } = Astro.props;
 ---
 
-<aside class:list={['box', kind === 'caution' ? 'caution' : 'point']}>
+<aside class:list={['box', kind]}>
 	<p class="box-title">{title}</p>
 	<div class="box-body"><slot /></div>
 </aside>
 
 <style>
+	/* 役割で見た目を分ける（2026-12-14）。枠で囲むのは「答え」と「目次」だけ。ほかは左の線だけで、強さを線の色で変える */
 	.box {
 		position: relative;
 		display: block;
-		margin: 1.5em 0;
-		padding: 20px;
-		border-radius: 4px;
+		margin: 2em 0;
 		color: var(--text);
 	}
-	.point {
-		background: #ffffff;
+	/* 答え：1記事に1つ。いちばん強い＝濃い枠 */
+	.answer {
+		padding: 20px 24px;
 		border: 2px solid #333333;
+		border-radius: 4px;
 	}
+	/* ポイント：濃い左線 */
+	.point {
+		padding: 2px 0 2px 18px;
+		border-left: 4px solid #333333;
+	}
+	/* 体験メモ：薄い左線（本筋の補足） */
+	.memo {
+		padding: 2px 0 2px 18px;
+		border-left: 4px solid #cccccc;
+	}
+	.memo .box-title {
+		color: #777777;
+	}
+	/* 注意：赤い左線 */
 	.caution {
-		background: #ffffff;
-		border: 2px solid #e05252;
+		padding: 2px 0 2px 18px;
+		border-left: 4px solid #e05252;
+	}
+	.caution .box-title {
+		color: #c0392b;
 	}
 	.box-title {
-		margin: 0 0 0.5em !important;
+		margin: 0 0 0.4em !important;
 		font-weight: bold;
 	}
 	.box-body :global(> :last-child) {

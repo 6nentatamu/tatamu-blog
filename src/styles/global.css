@@ -227,6 +227,14 @@ h1 {
 }
 
 /* 表：Cocoon の table（th は #f5f6f7、奇数行は #fafbfc、罫線は 1px #eee、padding 0.5em）。スマホは横スクロール */
+/* 日本語を文節で折り返す（「14.4／万円」「会計ソフ／ト」の割れを防ぐ） */
+.prose p,
+.prose li,
+.prose td,
+.prose th {
+	word-break: auto-phrase;
+}
+
 .prose table {
 	margin-bottom: 20px;
 	max-width: 100%;
@@ -256,7 +264,13 @@ h1 {
 	}
 	.prose th,
 	.prose td {
-		min-width: 6em;
+		min-width: 5em;
+		font-size: 0.88em;
+	}
+	/* 数字の列は折り返さない（「約21.1万／円」と割れるのを防ぐ） */
+	.prose td:not(:first-child),
+	.prose th:not(:first-child) {
+		white-space: nowrap;
 	}
 }
 
@@ -297,31 +311,37 @@ h1 {
 	white-space: nowrap;
 }
 
-/* 目次：Cocoon の .toc（1px #ccc の枠・0.9em・padding 1em 1.6em・タイトルは中央 1.1em・リンクは本文色で下線なし） */
+/* 目次（2026-12-14）：囲みと見分けるため、薄い枠・全幅・題は左に下線つき。番号の列は行ごとに細い線 */
 .toc {
-	display: table;
-	border: 2px solid #333333;
+	display: block;
+	border: 1px solid #dddddd;
+	border-radius: 4px;
 	font-size: 0.9em;
-	padding: 1em 1.6em;
-	margin: 1em 0;
+	padding: 1em 1.4em 0.8em;
+	margin: 3em 0 2.5em;
 	background: var(--bg);
 }
 .toc .toc-title {
-	font-size: 1.1em;
-	text-align: center;
-	display: block;
+	font-size: 1em;
 	font-weight: bold;
-	padding: 2px 16px;
-	margin: 0;
+	letter-spacing: 0.1em;
+	margin: 0 0 0.4em;
+	padding: 0 0 0.4em;
+	border-bottom: 1px solid #dddddd;
 }
 .toc .toc-list {
 	list-style: none;
 	counter-reset: toc;
-	padding-left: 1em;
+	padding-left: 0;
 	margin: 0;
 }
 .toc li {
 	margin: 0;
+	padding: 0.35em 0;
+	border-bottom: 1px dashed #e5e5e5;
+}
+.toc li:last-child {
+	border-bottom: 0;
 }
 .toc .d2 {
 	counter-increment: toc;
