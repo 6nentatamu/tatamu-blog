@@ -1,10 +1,9 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
-import KeyNumbers from '../components/KeyNumbers.astro';
 import PrequelBridge from '../components/PrequelBridge.astro';
 import SourcesBox from '../components/SourcesBox.astro';
-import { AUTHOR, CURRENT_YEAR, SITE_TITLE, TOTAL_YEARS } from '../consts';
+import { AUTHOR, SITE_TITLE } from '../consts';
 import PostList from '../components/PostList.astro';
 import PrNotice from '../components/PrNotice.astro';
 import ProfileBox from '../components/ProfileBox.astro';
@@ -12,7 +11,6 @@ import SeriesNav from '../components/SeriesNav.astro';
 import ShareButtons from '../components/ShareButtons.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Sidebar from '../components/Sidebar.astro';
-import Toc from '../components/Toc.astro';
 import { categoryOf, partLabel } from '../data/categories';
 import { jpDate, ogPath, readingMinutes } from '../lib/posts';
 import Base from './Base.astro';
@@ -25,10 +23,7 @@ interface Props {
 	related: CollectionEntry<'posts'>[];
 }
 const { post, prev, next, headings, related } = Astro.props;
-const { title, description, updatedDate, category, pr, summary, keyNumbers, sources, asOf } =
-	post.data;
-// 何年目に書いたか：月次は frontmatter の year、それ以外は固定値 CURRENT_YEAR
-const year = (category === 'monthly' && post.data.year) || CURRENT_YEAR;
+const { title, description, updatedDate, category, pr, sources, asOf } = post.data;
 // 前日譚のページでは「今年」の強調（珊瑚）を出さない
 const calm = category === 'prequel';
 const image = ogPath(post);
@@ -64,43 +59,25 @@ const jsonLd = [
 
 <Base title={title} description={description} image={image} calm={calm}>
 	{jsonLd.map((d) => <script slot="head" type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
-	<div class="post-layout">
-		<main class="prose">
+	<div class="layout">
+		<main class="main prose">
 			<Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: catName, href: `/category/${category}/` }, { name: title }]} />
 			<article class="sheet" data-pagefind-body>
-				<p class="post-meta" style={`--cat: var(--c-${category})`}>
-					<a class="part" href={`/category/${category}/`}>{partLabel(category)}</a>
+				<h1>{title}</h1>
+				<p class="dates">
+					{
+						showDates && (
+							<>
+								<time datetime={pubDate.toISOString()}>公開 {jpDate(pubDate)}</time>
+								{updatedDate && <time datetime={updatedDate.toISOString()}>更新 {jpDate(updatedDate)}</time>}
+							</>
+						)
+					}
+					<a href={`/category/${category}/`}>{partLabel(category)}</a>
 					<span>{readingMinutes(post)}分で読めます</span>
 				</p>
-				<h1>{title}</h1>
-				{
-					showDates && (
-						<p class="dates">
-							<time datetime={pubDate.toISOString()}>公開 {jpDate(pubDate)}</time>
-							{updatedDate && <time datetime={updatedDate.toISOString()}>更新 {jpDate(updatedDate)}</time>}
-						</p>
-					)
-				}
 				<img class="eyecatch" src={image} alt="" width="1200" height="630" loading="eager" />
-				<p class:list={['year-badge', { calm }]}>
-					<span class:list={['yr-cells', { calm }]} aria-hidden="true">
-						{Array.from({ length: TOTAL_YEARS }, (_, i) => (
-							<i class:list={[{ done: !calm && i + 1 < year, now: !calm && i + 1 === year }]}>{i + 1}</i>
-						))}
-					</span>
-					{calm ? <><b>設立前</b>・法人を作る前の話です</> : <>この記事は{TOTAL_YEARS}年のうち<b>{year}年目</b>に書きました</>}
-				</p>
 				{pr && <PrNotice />}
-				{
-					summary && (
-						<section class="summary" aria-label="この記事の結論">
-							<p class="summary-title">この記事の結論</p>
-							<p class="summary-body">{summary}</p>
-						</section>
-					)
-				}
-				{keyNumbers && keyNumbers.length > 0 && <KeyNumbers items={keyNumbers} />}
-				<Toc headings={headings} />
 				<slot />
 				<p class="disclaimer">
 					この記事は筆者1人の体験（n=1）です。制度や金額は執筆時点のもので、税務の判断は税理士に、体調の判断は医師にご相談ください。
@@ -115,7 +92,7 @@ const jsonLd = [
 					related.length > 0 && (
 						<section class="related">
 							<p class="related-title">関連記事</p>
-							<PostList posts={related} cols={3} />
+							<PostList posts={related} />
 						</section>
 					)
 				}
@@ -127,82 +104,18 @@ const jsonLd = [
 </Base>
 
 <style>
-	.post-layout {
-		max-width: var(--wide);
-		margin: 0 auto;
-		padding: 1.25rem 0.5rem;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 3rem;
-	}
-	/* スマホは紙を広く使う。紙の外（記事末・サイドバー）だけ左右に余白 */
-	.post-end,
-	.post-layout :global(.sidebar) {
-		padding-inline: 0.5rem;
-	}
-	@media (min-width: 700px) {
-		.post-layout {
-			padding: 2rem 1rem;
-		}
-		.post-end,
-		.post-layout :global(.sidebar) {
-			padding-inline: 0;
-		}
-	}
-	@media (min-width: 1100px) {
-		.post-layout {
-			grid-template-columns: minmax(0, var(--measure)) 270px;
-			justify-content: center;
-		}
-	}
-	.post-meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.25rem 0.6rem;
-		font-size: 0.85rem;
-		color: var(--muted);
-		margin: 0 0 0.5rem;
-	}
-	.post-meta .part {
-		color: var(--cat, var(--accent));
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-decoration: none;
-		border: 1px solid var(--cat, var(--accent));
-		border-radius: 999px;
-		padding: 0 0.7rem;
-	}
-	/* 6年の年表の小型版（マスは global.css の .yr-cells） */
-	.year-badge {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.2rem 0.6rem;
-		margin: -0.5rem 0 2rem;
-		padding: 0 0 1.1rem;
-		font-size: 0.88rem;
-		color: var(--muted);
-		border-bottom: 1px solid var(--line);
-	}
-	.year-badge :global(.yr-cells i) {
-		width: 24px;
-		height: 26px;
-		font-size: 12px;
-		line-height: 24px;
-	}
-	.year-badge b {
-		color: var(--deadline-ink);
-	}
-	.year-badge.calm b {
-		color: var(--accent);
-	}
+	/* 日付：Cocoon の .date-tags（右寄せ・0.7em） */
 	.dates {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1rem;
-		margin: -0.5rem 0 1rem;
-		font-size: 0.85rem;
+		justify-content: flex-end;
+		gap: 0 8px;
+		margin: 0 0 1em;
+		font-size: 0.7em;
+		line-height: 1.6;
+		color: var(--muted);
+	}
+	.dates a {
 		color: var(--muted);
 	}
 	.eyecatch {
@@ -210,39 +123,14 @@ const jsonLd = [
 		width: 100%;
 		height: auto;
 		aspect-ratio: 1200 / 630;
-		border-radius: 6px;
 		margin: 0 0 1.5rem;
 	}
 	h1 {
-		font-size: clamp(1.55rem, 5.2vw, 2.1rem);
-		line-height: 1.5;
-		margin: 0.4rem 0 1.1rem;
-	}
-	/* 結論：淡緑の面＋深緑の2px枠、本文は太字（2026-10-21 会議）。h2（淡い面＋左線）とは枠で見分ける */
-	.summary {
-		border: 2px solid var(--accent);
-		border-radius: 10px;
-		margin: 0 0 1.75rem;
-		padding: 1.1rem 1.3rem 1.2rem;
-		background: var(--accent-soft);
-		color: var(--text);
-	}
-	.summary-title {
-		margin: 0 0 0.4rem;
-		font-size: 1rem;
-		letter-spacing: 0.08em;
-		font-weight: 700;
-		color: var(--accent-strong);
-	}
-	.summary-body {
-		margin: 0;
-		font-weight: 700;
-		font-size: 1.1rem;
-		line-height: 1.9;
-		white-space: pre-line;
+		font-size: 26px;
+		margin: 16px 0;
 	}
 	.disclaimer {
-		font-size: 0.8rem;
+		font-size: 0.8em;
 		color: var(--muted);
 		border-top: 1px solid var(--line);
 		padding-top: 1rem;
@@ -255,11 +143,11 @@ const jsonLd = [
 		margin-top: 2.5rem;
 	}
 	.related-title {
-		font-weight: 700;
-		font-size: 1.1rem;
+		font-weight: bold;
 		margin: 0 0 1rem;
-		padding-bottom: 0.5rem;
-		border-bottom: 2px solid var(--text);
-		display: block;
+		padding: 12px;
+		background: none;
+		border-bottom: 2px solid #e5e5e5;
+		border-radius: 0;
 	}
 </style>

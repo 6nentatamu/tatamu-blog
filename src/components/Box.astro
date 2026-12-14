@@ -1,64 +1,57 @@
 ---
-// 強調ボックスの共通部品。Point / Caution / Memo から使う
-// point／caution／memo とも、淡い面＋左に3pxの線（深緑／珊瑚の文字色／黄土）
+// 囲みの共通部品。Point / Memo / Answer は同じ見た目、Caution だけ別（Cocoon のブロック「コメント」「注意」の既定スタイル）
+// point・memo＝comment-box（#fefefe の面・1px #ccd の線）、caution＝alert-box（#fdf2f2 の面・1px #f6b9b9 の線）
+// 角丸 4px・padding 20px。Cocoon の FontAwesome アイコンは使わない
 interface Props {
-	kind: 'point' | 'caution' | 'memo';
+	kind: 'point' | 'caution' | 'memo' | 'answer';
 	title: string;
 }
 const { kind, title } = Astro.props;
-const icon = { point: '✓', caution: '!', memo: '✎' }[kind];
 ---
 
 <aside class:list={['box', kind]}>
-	<p class="box-title"><span class="icon" aria-hidden="true">{icon}</span>{title}</p>
+	<p class="box-title">{title}</p>
 	<div class="box-body"><slot /></div>
 </aside>
 
 <style>
+	/* 役割で見た目を分ける（2026-12-14）。枠で囲むのは「答え」と「目次」だけ。ほかは左の線だけで、強さを線の色で変える */
 	.box {
 		position: relative;
-		margin: 2rem 0 1.75rem;
-		padding: 1rem 1.2rem 1.05rem;
-		border-radius: 0 6px 6px 0;
-		background: var(--bgc);
+		display: block;
+		margin: 2em 0;
 		color: var(--text);
 	}
+	/* 答え：1記事に1つ。いちばん強い＝濃い枠 */
+	.answer {
+		padding: 20px 24px;
+		border: 2px solid #333333;
+		border-radius: 4px;
+	}
+	/* ポイント：濃い左線 */
 	.point {
-		--c: var(--accent);
-		--on-c: var(--bg);
-		--bgc: var(--accent-soft);
-		border-left: 3px solid var(--accent);
+		padding: 2px 0 2px 18px;
+		border-left: 4px solid #333333;
 	}
-	.caution {
-		--c: var(--warn);
-		--on-c: var(--bg);
-		--bgc: var(--warn-soft);
-		border-left: 3px solid var(--warn);
-	}
+	/* 体験メモ：薄い左線（本筋の補足） */
 	.memo {
-		--c: var(--memo);
-		--on-c: var(--bg);
-		--bgc: var(--memo-soft);
-		border-left: 3px solid var(--memo);
+		padding: 2px 0 2px 18px;
+		border-left: 4px solid #cccccc;
+	}
+	.memo .box-title {
+		color: #777777;
+	}
+	/* 注意：赤い左線 */
+	.caution {
+		padding: 2px 0 2px 18px;
+		border-left: 4px solid #e05252;
+	}
+	.caution .box-title {
+		color: #c0392b;
 	}
 	.box-title {
-		margin: 0 0 0.5rem !important;
-		font-weight: 700;
-		font-size: 0.95rem;
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-	.icon {
-		flex: none;
-		display: inline-grid;
-		place-items: center;
-		width: 1.5em;
-		height: 1.5em;
-		border-radius: 50%;
-		background: var(--c);
-		color: var(--on-c);
-		font-size: 0.85em;
+		margin: 0 0 0.4em !important;
+		font-weight: bold;
 	}
 	.box-body :global(> :last-child) {
 		margin-bottom: 0;

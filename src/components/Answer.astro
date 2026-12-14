@@ -1,0 +1,22 @@
+---
+// <Answer value="年約14.4万円">説明の1文</Answer>　記事の答え（1記事に1つだけ）。見た目は Point と同じ（Box）
+import Box from './Box.astro';
+const { label = '答え', value } = Astro.props;
+---
+
+<Box kind="answer" title={label}>
+	<p class="value">{value}</p>
+	<div class="text"><slot /></div>
+</Box>
+
+<style>
+	.value {
+		margin: 0 0 0.4em;
+		font-size: 1.6em;
+		font-weight: bold;
+		line-height: 1.4;
+	}
+	.text :global(p) {
+		margin: 0;
+	}
+</style>

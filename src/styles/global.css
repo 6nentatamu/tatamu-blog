@@ -1,89 +1,69 @@
-/* 白い紙面と深緑1色。読む構造（見出し・区切り・余白）で強弱を付ける。珊瑚は広告と「今年」の1点だけ。
-   editorial/デザイン基準.md を参照。 */
+/* WordPress テーマ「Cocoon」の初期設定（スキンなし・キーカラー未設定）に合わせる。
+   値は Cocoon の style.css（Version 2.9.7.3）から写した。青（リンクの #1967d2 など）は使わない。
+   広告の珊瑚色（--aff-*、--deadline*）と黄色のマーカー（--key-marker）だけは Cocoon に無いので今のまま。 */
 
 :root {
-	/* 方針：白地・深緑1色・見出しは文字の大小と細線だけ。珊瑚は「今年／締切」の1点にだけ使う */
-	--bg: #ffffff;
-	--canvas: #eef3f1;
-	--grid: transparent;
-	--text: #1c2421;
-	--muted: #59645f;
-	--line: #e2e8e5;
-	--rule: #e2e8e5;
-	--subtle: #f1f5f3;
+	/* Cocoon の色（--cocoon-*） */
+	--bg: #ffffff; /* white */
+	--canvas: #f4f5f7; /* body の背景 */
+	--text: #333333; /* text-color */
+	--muted: #777777; /* pallid-text-color */
+	--faint: #999999; /* x-pallid-text-color（パンくず） */
+	--line: #dddddd; /* thin-color */
+	--rule: #dddddd;
+	--border: #cccccc; /* basic-border-color（目次の枠） */
+	--mid: #888888; /* middle-thickness-color（h3 の左線） */
+	--x-thin: #eeeeee; /* x-thin-color（表の罫線） */
+	--subtle: #f5f6f7; /* xx-thin-color（h2・サイドバー見出し・表の見出し行） */
+	--xxx-thin: #fafbfc; /* xxx-thin-color（引用・表の奇数行） */
+	--hover: #f5f8fa; /* メニュー・カードの hover */
 	--card: #ffffff;
-	--accent: #0f5c4d;
-	--on-accent: #fff;
-	--link: #0f5c4d;
-	--accent-soft: #eef5f2;
-	--accent-strong: #0a4438;
+	--radius: 4px; /* basic-border-radius */
+	--radius-s: 2px; /* badge-border-radius */
+	--header-bg: #ffffff;
+	--on-header: #333333;
+	/* 青系だった色は無彩色に */
+	--accent: #333333;
+	--on-accent: #ffffff;
+	--sub: #eeeeee;
+	--on-sub: #333333;
+	--h2-bg: #f5f6f7;
+	--h2-ink: #333333;
+	--link: #333333;
+	--accent-soft: #f5f6f7;
+	--accent-strong: #333333;
+	/* 広告の珊瑚色（今のまま） */
 	--deadline: #ff6b4a;
 	--on-deadline: #1b1b1b;
 	--deadline-ink: #b93216;
 	--deadline-soft: #fff0eb;
 	--aff-bg: #ffffff;
-	--aff-ink: #1c2421;
+	--aff-ink: #333333;
 	--aff-line: #b93216;
 	--aff-tab: #ff6b4a;
 	--on-aff-tab: #1b1b1b;
 	--aff-hover: #fff0eb;
-	--warn: #b93216;
-	--warn-soft: #fff4f0;
-	--memo: #a8741a;
-	--memo-soft: #faf6ec;
+	/* 注意ボックス＝Cocoon の alert-box（赤系）。メモボックスは使わない */
+	--warn: #f3aca9;
+	--warn-soft: #fdf2f2;
+	--warn-line: #f6b9b9;
+	--memo: #999999;
+	--memo-soft: #fefefe;
 	--marker: transparent;
-	--page: #f5f8f7;
-	--mincho: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
-	--sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
-	--c-prequel: #5f6f68;
-	--c-concept: #2a6f97;
-	--c-design: #6a4c93;
-	--c-setup: #0f5c4d;
-	--c-operation: #9a6a12;
-	--c-monthly: #1f7a8c;
-	--measure: 720px;
-	--wide: 1080px;
+	--key-marker: #fde68a; /* 黄色のマーカー（Key 部品） */
+	--page: #f4f5f7;
+	--sans: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; /* cocoon-default-font */
+	--mincho: var(--sans);
+	--c-prequel: #777777;
+	--c-concept: #777777;
+	--c-design: #777777;
+	--c-setup: #777777;
+	--c-operation: #777777;
+	--c-monthly: #777777;
+	--measure: 860px; /* .main の幅 */
+	--wide: 1256px; /* .wrap の幅 */
+	--side: 376px; /* .sidebar の幅 */
 	color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #131d1a;
-		--canvas: #0b1110;
-		--text: #e9efec;
-		--muted: #a2afa9;
-		--line: #26332f;
-		--rule: #26332f;
-		--subtle: #1b2723;
-		--card: #131d1a;
-		--accent: #4fb89f;
-		--on-accent: #0b1512;
-		--link: #7dd6c0;
-		--accent-soft: #15251f;
-		--accent-strong: #7dd6c0;
-		--deadline: #ff7a5c;
-		--on-deadline: #1b1b1b;
-		--deadline-ink: #ff9a82;
-		--deadline-soft: #2c1c17;
-		--aff-bg: #131d1a;
-		--aff-ink: #e9efec;
-		--aff-line: #ff9a82;
-		--aff-tab: #ff7a5c;
-		--on-aff-tab: #1b1b1b;
-		--aff-hover: #2c1c17;
-		--warn: #ff9a82;
-		--warn-soft: #2a1b17;
-		--memo: #e0b25a;
-		--memo-soft: #25200f;
-		--page: #16201d;
-		--c-prequel: #a9b8b1;
-		--c-concept: #7fc0e6;
-		--c-design: #c3a6ee;
-		--c-setup: #4fb89f;
-		--c-operation: #e0b25a;
-		--c-monthly: #6fd0e0;
-		color-scheme: dark;
-	}
 }
 
 *,
@@ -94,6 +74,7 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 }
 
 body {
@@ -101,233 +82,213 @@ body {
 	background-color: var(--canvas);
 	color: var(--text);
 	font-family: var(--sans);
-	font-size: 17px;
-	line-height: 1.95;
-	letter-spacing: 0.03em;
-	word-break: normal;
-	overflow-wrap: anywhere;
-	font-variant-numeric: tabular-nums;
-	-webkit-font-smoothing: antialiased;
+	font-size: 18px; /* cocoon-default-text-size */
+	line-height: 1.8;
+	overflow-wrap: break-word;
 }
 
-/* 明朝はロゴと h1 だけ */
-.mincho,
-h1 {
-	font-family: var(--mincho);
-	font-weight: 700;
-}
-
+/* リンク：本文と同じ色＋下線。ホバーで薄くする（Cocoon の青 #1967d2・橙 #e53900 は使わない） */
 a {
 	color: var(--link);
-	text-underline-offset: 0.2em;
+	text-decoration: underline;
+}
+a:hover {
+	color: var(--muted);
 }
 
+ol,
+ul {
+	padding-left: 40px;
+}
+
+hr {
+	border: none;
+	border-top: 1px solid var(--x-thin);
+	margin: 1.5em 0;
+}
+
+/* 本文の幅は Cocoon の .main（860px・白・padding 36px 29px・角丸 4px）。スマホは余白を詰める */
+.container {
+	max-width: var(--measure);
+	margin: 0 auto;
+	padding: 0;
+}
+
+.main,
+main.container.prose {
+	background: var(--bg);
+	border-radius: var(--radius);
+	padding: 18px 14px;
+}
+main.container.prose {
+	width: calc(100% - 16px);
+	margin: 20px auto;
+}
+@media (min-width: 700px) {
+	.main,
+	main.container.prose {
+		padding: 36px 29px;
+	}
+}
+
+/* 2カラム：本文860px＋サイドバー376px（1024px 以上）。それ未満はサイドバーが本文の下 */
+.layout {
+	max-width: var(--wide);
+	margin: 0 auto;
+	padding: 20px 8px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+}
+@media (min-width: 1024px) {
+	.layout {
+		grid-template-columns: minmax(0, var(--measure)) var(--side);
+		justify-content: space-between;
+		padding: 20px 0;
+	}
+}
+
+/* 見出し：Cocoon の .article h1〜h6（line-height 1.25・太字） */
 h1,
 h2,
 h3,
 h4 {
-	text-wrap: balance;
-	word-break: auto-phrase;
-	line-height: 1.45;
-	letter-spacing: 0.01em;
+	line-height: 1.25;
+	font-weight: bold;
 }
 
 h1 {
-	font-size: 1.6rem;
-	margin: 0.5rem 0 1.25rem;
+	font-size: 26px; /* .entry-title */
+	margin: 16px 0;
 }
 
-.container {
-	max-width: var(--measure);
-	margin: 0 auto;
-	padding: 1.5rem 1rem;
-}
-
-/* 記事・固定ページの本文は、地（薄い緑灰）の上に置いた白い紙面1枚。紙面の外＝ヘッダー・サイドバー・記事末 */
-.sheet,
-main.container.prose {
-	background: var(--bg);
-	border-radius: 12px;
-	padding: 1.5rem 1.15rem 2rem;
-}
-main.container.prose {
-	width: calc(100% - 1rem);
-	margin-top: 1rem;
-}
-@media (min-width: 700px) {
-	.sheet,
-	main.container.prose {
-		padding: 2.25rem 2.75rem 3rem;
-	}
-	main.container.prose {
-		margin-top: 2rem;
-	}
-}
-
-/* 6年ゲージの小型版（年表のマス）。ヘッダーと記事の「○年目」で使う */
-.yr-cells {
-	--now: var(--deadline);
-	--on-now: var(--on-deadline);
-	display: inline-flex;
-	flex: none;
-}
-.yr-cells.calm {
-	--now: var(--accent);
-	--on-now: var(--on-accent);
-}
-.yr-cells i {
-	display: block;
-	width: 15px;
-	height: 17px;
-	margin-left: -1px;
-	border: 1px solid var(--line);
-	font-style: normal;
-	font-size: 10px;
-	font-weight: 700;
-	line-height: 15px;
-	text-align: center;
-	color: var(--muted);
-	background: var(--card);
-}
-.yr-cells i.done {
-	background: var(--accent);
-	border-color: var(--accent);
-	color: var(--on-accent);
-}
-.yr-cells i.now {
-	background: var(--now);
-	border-color: var(--now);
-	color: var(--on-now);
-	position: relative;
-}
-
-/* 見出し：h2＝淡い緑の面＋左の太い深緑線（節の頭がひと目で分かる）。h3＝左に細い線の太字。本文は見出しより細い色 */
+/* 見出し：べた塗りをやめ、線の太さと文字で強弱を付ける（2色：#333 と #e5e5e5） */
 .prose h2 {
-	font-size: 1.5rem;
-	font-weight: 700;
-	line-height: 1.5;
-	margin: 4.25rem 0 1.6rem;
-	padding: 0.7rem 1rem 0.7rem 1.1rem;
-	background: var(--accent-soft);
-	border-left: 6px solid var(--accent);
-	border-radius: 0 8px 8px 0;
-	color: var(--text);
+	position: relative;
+	font-size: 24px;
+	font-weight: bold;
+	margin-top: 3.5em;
+	padding: 0 0 10px;
+	background: none;
+	border-bottom: 3px solid #e5e5e5;
+	color: var(--h2-ink);
 	scroll-margin-top: 1rem;
+}
+.prose h2::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: -3px;
+	width: 25%;
+	height: 3px;
+	background: #333333;
 }
 
 .prose h3 {
-	font-size: 1.2rem;
-	font-weight: 700;
-	line-height: 1.55;
-	margin: 3rem 0 0.9rem;
-	padding-left: 0.75rem;
-	border-left: 4px solid var(--accent);
-	color: var(--text);
+	font-size: 20px;
+	font-weight: bold;
+	padding: 0 0 0 12px;
+	border: none;
+	border-left: 5px solid #333333;
 	scroll-margin-top: 1rem;
 }
 
-.prose strong {
-	font-weight: 700;
+.prose h4 {
+	font-size: 18px;
+	font-weight: bold;
+	padding: 0 0 4px;
+	border: none;
+	border-bottom: 1px solid #dddddd;
+	scroll-margin-top: 1rem;
 }
 
-.prose p,
-.prose ul,
-.prose ol {
-	margin: 0 0 1.25rem;
+.prose li {
+	margin: 0.2em;
+}
+.prose li > ul,
+.prose li > ol {
+	margin: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	padding-right: 0;
 }
 
-.prose li + li {
-	margin-top: 0.3rem;
-}
-
+/* 引用：Cocoon の blockquote（#fafbfc・1px #ddd・“ ” を #C8C8C8 で） */
 .prose blockquote {
 	position: relative;
-	margin: 1.75rem 0;
-	padding: 0.5rem 1rem 0.5rem 2.6rem;
-	border-left: 3px solid var(--line);
-	color: var(--muted);
+	margin: 1em 40px;
+	background: none;
+	border: none;
+	border-left: 4px solid #dddddd;
+	padding: 0.4em 1.2em;
 }
-
-.prose blockquote::before {
-	content: '\201C';
-	position: absolute;
-	left: 0.6rem;
-	top: -0.2rem;
-	font-family: var(--mincho);
-	font-size: 2.6rem;
-	line-height: 1;
-	color: var(--accent);
-	opacity: 0.55;
-}
-
 .prose blockquote p:last-child {
 	margin-bottom: 0;
 }
 
-/* 表：見出し行を淡い緑で塗り、行は横罫。外枠で表のまとまりを示す。スマホは横スクロール */
+/* 表：Cocoon の table（th は #f5f6f7、奇数行は #fafbfc、罫線は 1px #eee、padding 0.5em）。スマホは横スクロール */
+/* 日本語を文節で折り返す（「14.4／万円」「会計ソフ／ト」の割れを防ぐ） */
+.prose p,
+.prose li,
+.prose td,
+.prose th {
+	word-break: auto-phrase;
+}
+
 .prose table {
-	display: table;
+	margin-bottom: 20px;
+	max-width: 100%;
 	width: 100%;
 	border-collapse: collapse;
-	margin: 0 0 2rem;
-	font-size: 0.93rem;
-	line-height: 1.65;
-	border-top: 2px solid var(--accent);
-	border-bottom: 1px solid var(--line);
+	border-spacing: 0;
+}
+.prose th,
+.prose td {
+	position: relative;
+	padding: 0.5em;
+	border: none;
+	border-bottom: 1px solid #e5e5e5;
+	text-align: left;
+	vertical-align: top;
+}
+.prose th {
+	background: none;
+	font-weight: bold;
+	border-bottom: 2px solid #333333;
 }
 @media (max-width: 699px) {
 	.prose table {
 		display: block;
-		max-width: 100%;
 		overflow-x: auto;
 		-webkit-overflow-scrolling: touch;
 	}
 	.prose th,
 	.prose td {
-		padding: 0.6rem 0.55rem;
-		min-width: 0;
+		min-width: 5em;
+		font-size: 0.88em;
 	}
-}
-
-.prose th,
-.prose td {
-	border: none;
-	border-bottom: 1px solid var(--line);
-	padding: 0.7rem 0.9rem;
-	text-align: left;
-	vertical-align: top;
-	min-width: 6em;
-	overflow-wrap: normal;
-}
-
-.prose th {
-	font-weight: 700;
-	white-space: nowrap;
-	background: var(--accent-soft);
-	color: var(--accent-strong);
-	font-size: 0.88rem;
-}
-
-.prose td:first-child {
-	font-weight: 500;
-}
-.prose td:not(:first-child) {
-	white-space: nowrap;
+	/* 数字の列は折り返さない（「約21.1万／円」と割れるのを防ぐ） */
+	.prose td:not(:first-child),
+	.prose th:not(:first-child) {
+		white-space: nowrap;
+	}
 }
 
 .prose code {
 	font-size: 0.9em;
-	background: var(--subtle);
+	background: none;
+	border: 1px solid #dddddd;
 	padding: 0.1em 0.35em;
-	border-radius: 4px;
+	border-radius: var(--radius-s);
 }
 
 .prose pre {
 	overflow-x: auto;
 	padding: 1rem;
-	background: var(--subtle);
-	border-radius: 6px;
-	line-height: 1.5;
+	background: none;
+	border: 1px solid #dddddd;
+	border-radius: var(--radius);
+	line-height: 1.6;
 }
 
 .prose pre code {
@@ -341,12 +302,6 @@ main.container.prose {
 	height: auto;
 }
 
-hr {
-	border: none;
-	border-top: 1px solid var(--line);
-	margin: 2rem 0;
-}
-
 .sr-only {
 	position: absolute;
 	width: 1px;
@@ -354,4 +309,54 @@ hr {
 	overflow: hidden;
 	clip: rect(0 0 0 0);
 	white-space: nowrap;
+}
+
+/* 目次（2026-12-14）：囲みと見分けるため、薄い枠・全幅・題は左に下線つき。番号の列は行ごとに細い線 */
+.toc {
+	display: block;
+	border: 1px solid #dddddd;
+	border-radius: 4px;
+	font-size: 0.9em;
+	padding: 1em 1.4em 0.8em;
+	margin: 3em 0 2.5em;
+	background: var(--bg);
+}
+.toc .toc-title {
+	font-size: 1em;
+	font-weight: bold;
+	letter-spacing: 0.1em;
+	margin: 0 0 0.4em;
+	padding: 0 0 0.4em;
+	border-bottom: 1px solid #dddddd;
+}
+.toc .toc-list {
+	list-style: none;
+	counter-reset: toc;
+	padding-left: 0;
+	margin: 0;
+}
+.toc li {
+	margin: 0;
+	padding: 0.35em 0;
+	border-bottom: 1px dashed #e5e5e5;
+}
+.toc li:last-child {
+	border-bottom: 0;
+}
+.toc .d2 {
+	counter-increment: toc;
+}
+.toc .d2::before {
+	content: counter(toc) '. ';
+	margin-right: 2px;
+}
+.toc .d3 {
+	margin-left: 1.4em;
+}
+.toc a {
+	color: var(--text);
+	text-decoration: none;
+}
+.toc a:hover {
+	text-decoration: underline;
 }

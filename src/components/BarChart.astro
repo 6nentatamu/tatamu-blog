@@ -19,10 +19,10 @@ const { data, unit = '', highlight, title, signed = false } = Astro.props;
 const max = Math.max(...data.map((d) => d.value), 0);
 const min = Math.min(...data.map((d) => d.value), 0);
 const span = max - min || 1;
-const labelW = Math.min(230, Math.max(...data.map((d) => [...d.label].length)) * 15 + 10);
-const W = 640;
+const labelW = Math.min(230, Math.max(...data.map((d) => [...d.label].length)) * 17 + 10);
+const W = 440;
 const barX = labelW + 10;
-const barMax = W - barX - 120;
+const barMax = W - barX - 96;
 const rowH = data.some((d) => d.note) ? 50 : 38;
 const H = data.length * rowH + 6;
 const x0 = barX + (-min / span) * barMax;
@@ -74,21 +74,22 @@ const aria = title ?? data.map((d) => `${d.label} ${fmt(d.value)}${unit}`).join(
 	}
 	svg {
 		width: 100%;
+		max-width: 600px;
 		height: auto;
 		display: block;
 		font-family: inherit;
 	}
 	.lbl {
-		font-size: 14px;
+		font-size: 16px;
 		fill: var(--text);
 	}
 	.val {
-		font-size: 14px;
+		font-size: 16px;
 		font-weight: 700;
 		fill: var(--text);
 	}
 	.note {
-		font-size: 12px;
+		font-size: 15px;
 		fill: var(--muted);
 	}
 	.bar {

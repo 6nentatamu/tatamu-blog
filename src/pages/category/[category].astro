@@ -1,8 +1,9 @@
 ---
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import PostCard from '../../components/PostCard.astro';
+import PostList from '../../components/PostList.astro';
+import Sidebar from '../../components/Sidebar.astro';
 import { CATEGORIES, type CategoryId } from '../../data/categories';
-import { CATEGORY_INTROS, POST_POINTS } from '../../data/categoryGuides';
+import { CATEGORY_INTROS } from '../../data/categoryGuides';
 import Base from '../../layouts/Base.astro';
 import { getPosts, seriesOrder } from '../../lib/posts';
 
@@ -20,43 +21,20 @@ const list =
 ---
 
 <Base title={cat.name} description={cat.lead} noindex={list.length === 0}>
-	<main class="container prose">
-		<Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: cat.name }]} />
-		<h1>{cat.name}</h1>
-		<p class="lead">{cat.lead}</p>
-		{CATEGORY_INTROS[cat.id].map((t) => <p>{t}</p>)}
-		<div class="list">
-			{
-				list.map((p) => (
-					<div class="item">
-						<PostCard post={p} />
-						<p>{POST_POINTS[p.id] ?? p.data.description}</p>
-					</div>
-				))
-			}
-		</div>
-	</main>
+	<div class="layout">
+		<main class="main prose">
+			<Breadcrumb items={[{ name: 'ホーム', href: '/' }, { name: cat.name }]} />
+			<h1>{cat.name}</h1>
+			<p class="lead">{cat.lead}</p>
+			{CATEGORY_INTROS[cat.id].map((t) => <p>{t}</p>)}
+			<PostList posts={list} />
+		</main>
+		<Sidebar />
+	</div>
 </Base>
 
 <style>
 	.lead {
 		color: var(--muted);
-	}
-	.list {
-		margin-top: 2rem;
-		border-top: 1px solid var(--line);
-	}
-	/* 区切り線は、要点の下に引く */
-	.item {
-		border-bottom: 1px solid var(--line);
-	}
-	.item :global(.card) {
-		border-bottom: 0;
-	}
-	.item :global(.card) {
-		padding-bottom: 0.6rem;
-	}
-	.item > p {
-		margin: 0 0 1.25rem;
 	}
 </style>

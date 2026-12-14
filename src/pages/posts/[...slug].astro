@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import AffBanner from '../../components/AffBanner.astro';
 import AffLink from '../../components/AffLink.astro';
+import Answer from '../../components/Answer.astro';
+import Key from '../../components/Key.astro';
 import BarChart from '../../components/BarChart.astro';
 import Caution from '../../components/Caution.astro';
 import Figure from '../../components/Figure.astro';
@@ -29,5 +31,5 @@ const { Content, headings } = await render(post);
 ---
 
 <Post post={post} prev={prev} next={next} headings={headings} related={related}>
-	<Content components={{ AffLink, AffBanner, Point, Caution, Memo, Figure, BarChart, Steps, FireCalc }} />
+	<Content components={{ Answer, Key, AffLink, AffBanner, Point, Caution, Memo, Figure, BarChart, Steps, FireCalc }} />
 </Post>
