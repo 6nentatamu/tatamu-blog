@@ -24,6 +24,7 @@ const fullTitle = title === SITE_TITLE ? title : `${title}｜${SITE_TITLE}`;
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', Astro.site)} />
 {NOINDEX ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex, follow" />}
 <meta name="google-site-verification" content="7A1AQfN-IMGNL9L7W1KTvIcdi1AHgB2wBfpaoTDhPKE" />
+<meta name="msvalidate.01" content="258D31BE9573339279C87C2A265B0BD1" />
 <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
 <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossorigin="anonymous"></script>
 <link rel="canonical" href={canonicalURL} />
